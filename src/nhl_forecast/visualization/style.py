@@ -18,16 +18,27 @@ HACHURES = ["", "///", "...", "xxx", "\\\\\\", "++"]
 
 ENCRE, ENCRE_2, GRILLE = "#0b0b0b", "#52514e", "#e5e4e0"
 
+# Couleurs officielles de l'UQTR (charte graphique, « Couleurs officielles ») : vert
+# (Pantone 349), or (Pantone 125) et noir, suivies de teintes plus pâles des deux premières.
+# En niveaux de gris, le vert est foncé et l'or moyen ; les traits/marqueurs/hachures
+# restent néanmoins obligatoires pour distinguer les séries une fois imprimées.
+VERT_UQTR, OR_UQTR, NOIR_UQTR = "#006534", "#C3960F", "#000000"
+COULEURS_UQTR = [VERT_UQTR, OR_UQTR, NOIR_UQTR, "#66A385", "#E1C26A", "#7F7F7F"]
 
-def appliquer_style(font_size: float = 9) -> None:
-    """Thème seaborn + cycle couleur/trait/marqueur pour toutes les courbes."""
+
+def appliquer_style(font_size: float = 9, couleurs: list[str] | None = None) -> None:
+    """Thème seaborn + cycle couleur/trait/marqueur pour toutes les courbes.
+
+    ``couleurs`` : palette (défaut ``COULEURS`` ; ``COULEURS_UQTR`` pour le mémoire).
+    """
+    couleurs = couleurs or COULEURS
     import matplotlib.pyplot as plt
     import seaborn as sns
 
-    sns.set_theme(style="whitegrid", palette=COULEURS)
+    sns.set_theme(style="whitegrid", palette=couleurs)
     plt.rcParams.update(
         {
-            "axes.prop_cycle": cycler(color=COULEURS, linestyle=TRAITS, marker=MARQUEURS),
+            "axes.prop_cycle": cycler(color=couleurs, linestyle=TRAITS, marker=MARQUEURS),
             "figure.figsize": (8, 3.2),
             "font.size": font_size,
             "axes.spines.top": False,
