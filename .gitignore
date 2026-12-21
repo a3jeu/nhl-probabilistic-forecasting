@@ -37,6 +37,11 @@ models/*
 logs/*
 !logs/.gitkeep
 
+# Résultats d'expériences (régénérables par les notebooks / scripts)
+results/**
+!results/**/
+!results/**/.gitkeep
+
 # Dumps MySQL
 *.sql.gz
 dumps/

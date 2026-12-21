@@ -32,17 +32,21 @@ Ce dépôt sert aussi aux travaux du cours MAP6009 (lectures dirigées, automne 
 │   ├── analysis/        Analyse exploratoire et multivariée (ACP, PLS, tests statistiques)
 │   ├── models/          Modèles prédictifs, interface commune fit / predict_proba
 │   ├── evaluation/      Log loss, Brier, calibration, recalibration, validation walk-forward
+│   ├── experiences/     Lecture / écriture des prédictions et résultats d'expériences
 │   └── visualization/   Fonctions de graphiques (style uniforme pour rapports et mémoire)
 ├── notebooks/           Exploration et présentation des résultats (numérotés, sans sorties)
 │   ├── 01_donnees/          Analyse du jeu de données (sources, cadrage, défis, EDA)
 │   ├── 02_methodes/         Description des méthodes, illustrées sur données NHL
 │   │   ├── modeles/         Une famille par notebook (logistique, Elo, bayésien, RF, GBM, RN, LSTM, SVM)
 │   │   └── evaluation/      Règles de score (log loss, Brier), calibration, validation temporelle
-│   ├── 03_experimentation/  Méthodologie et application (expérimentation préliminaire, puis mémoire)
-│   │   ├── representation/  Construction des variables (forme récente, momentum, ACP, agrégation)
-│   │   ├── modelisation/    Entraînement et ajustement des modèles
-│   │   └── evaluation/      Comparaison des modèles et analyse des résultats
+│   ├── 03_experimentation/  Expérimentation préliminaire (MAP6009) — figée
+│   ├── 04_memoire/          Expériences du mémoire : un notebook par sous-question (qXX_…)
+│   │   ├── A_modeles/       Q1–Q5 : familles de modèles, séquentiel vs tabulaire, ensembles
+│   │   ├── B_representation/ Q6–Q12 : réduction de dimension, joueurs, blocs de variables, imputation
+│   │   ├── C_temporel/      Q13–Q16 : cotes par statistique, fenêtres, momentum, début de saison
+│   │   └── D_evaluation/    Q17–Q19 : calibration, marchés de paris, MoneyPuck
 │   └── scratch/             Brouillons non versionnés
+├── results/             Non versionné — prédictions hors échantillon (predictions/) et tableaux
 ├── scripts/             Points d'entrée CLI (collecte, construction des jeux, entraînement)
 ├── tests/               unit/, integration/ (réseau ou MySQL), fixtures/
 ├── models/              Artefacts de modèles entraînés (non versionnés)
@@ -81,6 +85,10 @@ MySQL peut être le service local existant ou le conteneur fourni :
   complémentaire. Calibration évaluée par courbes de fiabilité.
 - Graine aléatoire fixée par `RANDOM_SEED` (`.env`).
 - La logique vit dans `src/` ; les notebooks importent le package et restent légers.
+- Expériences du mémoire : protocole unique (mêmes plis, mêmes métriques) défini dans
+  `04_memoire/00_protocole`. Chaque expérience sauvegarde ses prédictions hors échantillon dans
+  `results/predictions/` ; ensembles, calibration et comparaisons externes (Q5, Q17–Q19) les
+  relisent sans réentraîner. Les ablations partent d'un même modèle de base fixe.
 
 ## Sources de données
 
