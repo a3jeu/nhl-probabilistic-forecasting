@@ -1,0 +1,7 @@
+Élément;Valeur
+Date;2026-12-22
+Commit Git;292c7a7 (+ modif. non commitées)
+Notebook;notebooks/04_memoire/B_representation/q12_imputation.ipynb
+Configuration;config/q12_imputation.yaml
+Fonctions;src/nhl_forecast/experiences/imputation.py
+Prédictions sauvegardées;results/predictions/q12_imputation/

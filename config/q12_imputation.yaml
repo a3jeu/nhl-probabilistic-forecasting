@@ -1,0 +1,49 @@
+# Q12 — Imputation des valeurs manquantes (fiche Q12, mémoire)
+# Code : src/nhl_forecast/experiences/imputation.py
+# Exécution et analyse : notebooks/04_memoire/B_representation/q12_imputation.ipynb (≈ 1 h 15)
+
+donnees:
+  jeu: "features.equipes (NHL_EXP=long), 1 060 écarts local - visiteur"
+  fenetre_recente: 10
+  saisons_entrainement_min: 2009
+plis:
+  phase: "Développement"          # plis 1 à 8, saisons testées 2016-17 à 2023-24
+  saisons_exclues: [2024, 2025]   # évaluation finale : jamais utilisées ici
+  validation_interne: 0.20         # 20 % les plus récents de l'entraînement (XGBoost)
+
+strategies:
+  M: "médiane globale de l'écart (portion d'ajustement)"
+  E: "moyenne équipe-saison à date du côté manquant, puis M"
+  P: "moyenne de la saison précédente (même équipe) du côté manquant, puis M"
+  N: "NaN conservés, traitement natif de XGBoost (sans ACP seulement)"
+indicateurs:
+  I: "un indicateur par côté et par variable, dédoublonné sur l'ajustement"
+  Ic: "exploratoire : un indicateur par côté, par variable et par cause (début, non défini, non mesuré)"
+blocs: ["ACP (Kaiser, indicateurs ajoutés après la projection)", "Sans ACP"]
+
+modeles:
+  LR: {classe: LogisticRegression, max_iter: 5000}   # mêmes réglages que MAP6009
+  XGB:
+    learning_rate: 0.03
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    reg_lambda: 1.0
+    tree_method: hist
+    profondeurs: [2, 3, 4]
+    n_estimators_max: 3000
+    early_stopping_rounds: 100
+graine: 42
+
+decision:
+  plis_ameliores_min: 6            # sur 8
+  bootstrap:
+    tirages: 10000
+    bloc_jours: 14
+    strate: saison
+    statistique: "moyenne sur les saisons de l'écart moyen de log loss par match"
+  intervalles: "simultanés à 95 % (max-|t|) par famille de contrastes"
+  familles:
+    decision: "variantes vs M dans le même bloc et le même modèle + variantes sans ACP vs référence ACP"
+    hypotheses: "LR : M+I vs M (deux blocs) ; XGB sans ACP : N vs M+I"
+    interaction: "différence de différences LR vs XGB, par stratégie commune et par bloc"

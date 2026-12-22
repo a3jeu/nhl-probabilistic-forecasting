@@ -1,0 +1,69 @@
+Matchs joués (minimum des deux équipes);Variante;Comparateur;Écart moyen;Matchs
+0;LR | ACP | M+I;LR | ACP | M;0.03266;149
+1–2;LR | ACP | M+I;LR | ACP | M;0.00613;274
+3–9;LR | ACP | M+I;LR | ACP | M;0.00055;901
+10 et +;LR | ACP | M+I;LR | ACP | M;-0.00005;8334
+0;LR | ACP | E;LR | ACP | M;0.00007;149
+1–2;LR | ACP | E;LR | ACP | M;0.03833;274
+3–9;LR | ACP | E;LR | ACP | M;-0.00230;901
+10 et +;LR | ACP | E;LR | ACP | M;-0.00051;8334
+0;LR | ACP | P;LR | ACP | M;0.00788;149
+1–2;LR | ACP | P;LR | ACP | M;-0.00491;274
+3–9;LR | ACP | P;LR | ACP | M;-0.00052;901
+10 et +;LR | ACP | P;LR | ACP | M;-0.00037;8334
+0;LR | ACP | P+I;LR | ACP | M;0.03728;149
+1–2;LR | ACP | P+I;LR | ACP | M;0.00281;274
+3–9;LR | ACP | P+I;LR | ACP | M;0.00014;901
+10 et +;LR | ACP | P+I;LR | ACP | M;-0.00051;8334
+0;LR | Sans ACP | M+I;LR | Sans ACP | M;0.03559;149
+1–2;LR | Sans ACP | M+I;LR | Sans ACP | M;0.01121;274
+3–9;LR | Sans ACP | M+I;LR | Sans ACP | M;0.00505;901
+10 et +;LR | Sans ACP | M+I;LR | Sans ACP | M;-0.00001;8334
+0;LR | Sans ACP | E;LR | Sans ACP | M;0.00112;149
+1–2;LR | Sans ACP | E;LR | Sans ACP | M;-0.07585;274
+3–9;LR | Sans ACP | E;LR | Sans ACP | M;-0.01320;901
+10 et +;LR | Sans ACP | E;LR | Sans ACP | M;-0.00004;8334
+0;LR | Sans ACP | P;LR | Sans ACP | M;0.12135;149
+1–2;LR | Sans ACP | P;LR | Sans ACP | M;-0.03190;274
+3–9;LR | Sans ACP | P;LR | Sans ACP | M;-0.00453;901
+10 et +;LR | Sans ACP | P;LR | Sans ACP | M;-0.00092;8334
+0;LR | Sans ACP | P+I;LR | Sans ACP | M;0.17830;149
+1–2;LR | Sans ACP | P+I;LR | Sans ACP | M;-0.01066;274
+3–9;LR | Sans ACP | P+I;LR | Sans ACP | M;-0.00054;901
+10 et +;LR | Sans ACP | P+I;LR | Sans ACP | M;-0.00126;8334
+0;XGB | ACP | M+I;XGB | ACP | M;0.00163;149
+1–2;XGB | ACP | M+I;XGB | ACP | M;-0.00435;274
+3–9;XGB | ACP | M+I;XGB | ACP | M;0.00323;901
+10 et +;XGB | ACP | M+I;XGB | ACP | M;-0.00034;8334
+0;XGB | ACP | E;XGB | ACP | M;-0.01366;149
+1–2;XGB | ACP | E;XGB | ACP | M;0.00481;274
+3–9;XGB | ACP | E;XGB | ACP | M;0.00129;901
+10 et +;XGB | ACP | E;XGB | ACP | M;-0.00096;8334
+0;XGB | ACP | P;XGB | ACP | M;-0.04111;149
+1–2;XGB | ACP | P;XGB | ACP | M;-0.00090;274
+3–9;XGB | ACP | P;XGB | ACP | M;0.00052;901
+10 et +;XGB | ACP | P;XGB | ACP | M;-0.00081;8334
+0;XGB | ACP | P+I;XGB | ACP | M;-0.03937;149
+1–2;XGB | ACP | P+I;XGB | ACP | M;-0.00310;274
+3–9;XGB | ACP | P+I;XGB | ACP | M;0.00069;901
+10 et +;XGB | ACP | P+I;XGB | ACP | M;-0.00102;8334
+0;XGB | Sans ACP | M+I;XGB | Sans ACP | M;-0.00218;149
+1–2;XGB | Sans ACP | M+I;XGB | Sans ACP | M;-0.00581;274
+3–9;XGB | Sans ACP | M+I;XGB | Sans ACP | M;-0.00028;901
+10 et +;XGB | Sans ACP | M+I;XGB | Sans ACP | M;-0.00066;8334
+0;XGB | Sans ACP | E;XGB | Sans ACP | M;-0.00031;149
+1–2;XGB | Sans ACP | E;XGB | Sans ACP | M;-0.00563;274
+3–9;XGB | Sans ACP | E;XGB | Sans ACP | M;-0.00031;901
+10 et +;XGB | Sans ACP | E;XGB | Sans ACP | M;-0.00034;8334
+0;XGB | Sans ACP | P;XGB | Sans ACP | M;-0.03654;149
+1–2;XGB | Sans ACP | P;XGB | Sans ACP | M;-0.00823;274
+3–9;XGB | Sans ACP | P;XGB | Sans ACP | M;0.00140;901
+10 et +;XGB | Sans ACP | P;XGB | Sans ACP | M;-0.00010;8334
+0;XGB | Sans ACP | P+I;XGB | Sans ACP | M;-0.03236;149
+1–2;XGB | Sans ACP | P+I;XGB | Sans ACP | M;-0.01027;274
+3–9;XGB | Sans ACP | P+I;XGB | Sans ACP | M;0.00063;901
+10 et +;XGB | Sans ACP | P+I;XGB | Sans ACP | M;0.00004;8334
+0;XGB | Sans ACP | N;XGB | Sans ACP | M;0.00976;149
+1–2;XGB | Sans ACP | N;XGB | Sans ACP | M;-0.00405;274
+3–9;XGB | Sans ACP | N;XGB | Sans ACP | M;0.00103;901
+10 et +;XGB | Sans ACP | N;XGB | Sans ACP | M;-0.00105;8334

@@ -1,0 +1,4 @@
+Contraste;Variante;Comparateur;Écart moyen;Erreur type;IC simultané bas;IC simultané haut;IC individuel bas;IC individuel haut;q (max-t);Contrastes dans la famille;Plis améliorés (/8);Critère atteint
+H1 LR | ACP : M+I − M;LR | ACP | M+I;LR | ACP | M;0.00063;0.00066;-0.00090;0.00215;-0.00051;0.00208;2.31939;3;4;False
+H1 LR | Sans ACP : M+I − M;LR | Sans ACP | M+I;LR | Sans ACP | M;0.00129;0.00087;-0.00074;0.00332;-0.00031;0.00310;2.31939;3;1;False
+H2 XGB | Sans ACP : N − M+I;XGB | Sans ACP | N;XGB | Sans ACP | M+I;0.00004;0.00045;-0.00102;0.00109;-0.00083;0.00095;2.31939;3;4;False

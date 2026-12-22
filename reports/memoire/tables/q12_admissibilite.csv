@@ -1,0 +1,23 @@
+Modèle;Configuration;Log loss (dév.);Critère vs M du bloc;Critère vs référence ACP;Admissible
+LR;LR | ACP | M+I;0.67864;False;—;False
+LR;LR | ACP | E;0.67852;False;—;False
+LR;LR | ACP | E+I;0.67924;False;—;False
+LR;LR | ACP | P;0.67756;False;—;False
+LR;LR | ACP | P+I;0.67810;False;—;False
+LR;LR | Sans ACP | M+I;0.73274;False;False;False
+LR;LR | Sans ACP | E;0.72837;False;False;False
+LR;LR | Sans ACP | E+I;0.73045;False;False;False
+LR;LR | Sans ACP | P;0.73096;False;False;False
+LR;LR | Sans ACP | P+I;0.73246;False;False;False
+XGB;XGB | ACP | M+I;0.67496;False;—;False
+XGB;XGB | ACP | E;0.67438;False;—;False
+XGB;XGB | ACP | E+I;0.67413;False;—;False
+XGB;XGB | ACP | P;0.67362;False;—;False
+XGB;XGB | ACP | P+I;0.67332;False;—;False
+XGB;XGB | Sans ACP | M+I;0.67087;False;True;False
+XGB;XGB | Sans ACP | E;0.67119;False;True;False
+XGB;XGB | Sans ACP | E+I;0.67115;False;True;False
+XGB;XGB | Sans ACP | P;0.67103;False;True;False
+XGB;XGB | Sans ACP | P+I;0.67094;False;True;False
+XGB;XGB | Sans ACP | N;0.67090;False;True;False
+XGB;XGB | Sans ACP | N+I;0.67078;False;True;False
