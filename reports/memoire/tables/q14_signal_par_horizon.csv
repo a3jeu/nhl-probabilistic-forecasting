@@ -1,0 +1,7 @@
+Corrélation avec;Famille;Cumulative;Mobile, 5 matchs;Mobile, 10 matchs;Mobile, 20 matchs;Mobile, 40 matchs;Exponentielle, h = 5;Exponentielle, h = 10;Exponentielle, h = 20;Exponentielle, h = 40;Logistique, k = 5;Logistique, k = 10;Logistique, k = 20;Logistique, k = 40
+statistique;% d'arrêts à 5 c. 5;0.03267;0.01522;0.02555;0.02936;0.03122;0.02649;0.03066;0.0324;0.0328;0.02053;0.02764;0.03098;0.03243
+statistique;Volumes de tirs (moyenne);0.19609;0.1535;0.17981;0.19283;0.19583;0.18919;0.19809;0.19968;0.1987;0.16866;0.18847;0.19717;0.19791
+statistique;Toutes les statistiques (moyenne);0.12022;0.08601;0.10476;0.11602;0.11996;0.11147;0.11928;0.12159;0.12151;0.09629;0.11118;0.11931;0.12115
+victoire;% d'arrêts à 5 c. 5;0.04499;0.0097;0.02712;0.03029;0.04048;0.02451;0.03391;0.04;0.04289;0.01812;0.02976;0.03516;0.04224
+victoire;Volumes de tirs (moyenne);0.08739;0.0666;0.07872;0.08624;0.0883;0.08406;0.0887;0.08949;0.08887;0.07341;0.08371;0.08841;0.08888
+victoire;Toutes les statistiques (moyenne);0.05676;0.03823;0.04801;0.05417;0.05683;0.05143;0.05597;0.05742;0.05742;0.04322;0.05164;0.05612;0.05734

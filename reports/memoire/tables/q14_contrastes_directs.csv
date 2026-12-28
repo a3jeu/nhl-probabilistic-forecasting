@@ -1,0 +1,12 @@
+Contraste;Écart moyen;Erreur type;IC simultané bas;IC simultané haut;IC individuel bas;IC individuel haut;q (max-t);Contrastes dans la famille;Plis où écart < 0 (/8)
+LR | Bayes empirique − LR | Mobile, 40 matchs;-0.00199;0.00109;-0.00497;0.00099;-0.00409;0.00013;2.72926;11;5
+LR | Bayes empirique − LR | Cumulative;-0.00447;0.00123;-0.00783;-0.0011;-0.00688;-0.00205;2.72926;11;7
+LR | Bayes empirique − LR | Par statistique (victoire);-0.00514;0.0014;-0.00895;-0.00133;-0.00783;-0.00234;2.72926;11;8
+LR | Bayes empirique − LR | Par statistique (persistance);-0.00398;0.00137;-0.00773;-0.00023;-0.00668;-0.00133;2.72926;11;7
+LR | Mobile, 40 matchs − LR | Cumulative;-0.00248;0.00075;-0.00452;-0.00044;-0.00394;-0.00103;2.72926;11;5
+XGB | Bayes empirique − XGB | Mobile, 40 matchs;-0.00118;0.00095;-0.00376;0.00141;-0.00302;0.00072;2.72926;11;5
+XGB | Bayes empirique − XGB | Cumulative;-0.00164;0.00068;-0.00349;0.00021;-0.00298;-0.00031;2.72926;11;6
+XGB | Bayes empirique − XGB | Par statistique (victoire);-0.00102;0.00078;-0.00313;0.0011;-0.00249;0.00055;2.72926;11;6
+XGB | Bayes empirique − XGB | Par statistique (persistance);-0.0018;0.00077;-0.00391;0.00031;-0.00329;-0.00025;2.72926;11;7
+XGB | Mobile, 40 matchs − XGB | Cumulative;-0.00046;0.0009;-0.00292;0.002;-0.00224;0.0013;2.72926;11;5
+XGB | Bayes empirique − LR | Bayes empirique;-0.00092;0.00087;-0.00329;0.00146;-0.0027;0.00073;2.72926;11;5

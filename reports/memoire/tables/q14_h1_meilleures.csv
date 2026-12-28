@@ -1,0 +1,5 @@
+Contraste;Variante;Comparateur;Écart moyen;Erreur type;IC simultané bas;IC simultané haut;IC individuel bas;IC individuel haut;q (max-t);Contrastes dans la famille;Plis améliorés (/8);Critère atteint
+LR | Par famille, tirs 20 / arrêts 40 − Mobile, 40 matchs;LR | Par famille, tirs 20 / arrêts 40;LR | Mobile, 40 matchs;0.00336;0.00112;-0.0004;0.00712;0.00113;0.00557;3.34634;390;0;False
+LR | Par famille, tirs 20 / arrêts 40 − Cumulative;LR | Par famille, tirs 20 / arrêts 40;LR | Cumulative;0.00088;0.00126;-0.00333;0.00509;-0.00165;0.00332;3.34634;390;4;False
+XGB | Par famille, tirs 40 / arrêts 20 − Mobile, 40 matchs;XGB | Par famille, tirs 40 / arrêts 20;XGB | Mobile, 40 matchs;0.00374;0.00105;0.00024;0.00725;0.00167;0.00576;3.34634;390;0;False
+XGB | Par famille, tirs 40 / arrêts 20 − Cumulative;XGB | Par famille, tirs 40 / arrêts 20;XGB | Cumulative;0.00328;0.001;-6e-05;0.00662;0.0013;0.0052;3.34634;390;2;False

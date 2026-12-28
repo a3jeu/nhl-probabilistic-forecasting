@@ -1,0 +1,7 @@
+Variante;Variables d'origine;Variables (modèle);Log Loss (dév.);Brier (dév.);Accuracy (dév.);Écart Log Loss vs Bayes empirique;Plis améliorés (/8);Temps d'entraînement (s, 8 plis)
+Bayes empirique;531.0;531.0;0.66913;0.23825;0.59224;;;121.2
+Référence;1060.0;1060.0;0.67103;0.23917;0.59043;0.0019;0;219.4
+Bayes × mobile 40;531.0;531.0;0.6685;0.23796;0.59162;-0.00063;4;124.5
+Bayes × exponentielle 40;531.0;531.0;0.66889;0.23815;0.58992;-0.00024;4;124.7
+Bayes + écart de forme (10);1060.0;1060.0;0.66943;0.2384;0.59208;0.0003;4;332.6
+Bayes + mobile 40;1060.0;1060.0;0.66904;0.23822;0.5901;-9e-05;5;259.7

@@ -1,0 +1,48 @@
+# Q14 — Représentation de l'historique (fiche Q14, mémoire)
+# Code : src/nhl_forecast/experiences/historique.py (représentations, contrastes),
+#        src/nhl_forecast/features/historique.py (noyaux),
+#        src/nhl_forecast/experiences/walkforward.py (exécution)
+# Exécution et analyse : notebooks/04_memoire/C_temporel/q14_representation_historique.ipynb
+# Documentation des paramètres : les valeurs sont définies dans le code ci-dessus.
+
+donnees:
+  jeu: "features.equipes (NHL_EXP=long), 529 statistiques, écarts local - visiteur"
+  saisons_entrainement_min: 2009
+plis:
+  phase: "Développement"          # plis 1 à 8, saisons testées 2016-17 à 2023-24
+  saisons_exclues: [2024, 2025]   # évaluation finale : jamais utilisées ici
+  validation_interne: 0.20         # 20 % les plus récents de l'entraînement (XGBoost)
+
+reference: "cumul de saison + mobile 10 (1 060 variables), décision de Q12 : médiane globale"
+horizons: [5, 10, 20, 40]
+communes:
+  C: "w = 1"
+  M: "w = 1 si a < k, au moins 3 observations valides"
+  E: "w = 2^(-a/h)"
+  L: "w = 1 / (1 + exp((a - k) / (k/4)))"
+par_famille: "mobile tirs (45 colonnes) x mobile % d'arrêts 5c5 (1 colonne), 10 matchs ailleurs"
+ajouts:                            # absents de la fiche, fixés avant les résultats
+  S_vic: "par statistique : noyau de plus forte |corrélation| écart-victoire (ajustement)"
+  S_stat: "par statistique : noyau de plus forte corrélation avec la valeur du match suivant"
+  BE: "cumul rétréci vers la ligue, k = variance intra / inter équipes-saisons (ajustement)"
+
+modeles:
+  LR: "médiane, standardisation, ACP de Kaiser, LogisticRegression(max_iter=5000)"
+  XGB: "médiane, sans ACP ; hyperparamètres de config/q12_imputation.yaml"
+graine: 42
+graines_controle: [1, 2, 3, 4]     # XGBoost : référence et meilleure variante
+
+decision:
+  plis_ameliores_min: 6
+  bootstrap: {tirages: 10000, bloc_jours: 14, strate: saison}
+  intervalles: "simultanés à 95 % (max-|t|) par famille de contrastes"
+  familles:
+    decision: "31 variantes x 2 modèles contre la référence du même modèle"
+    familles_vs_communes: "15 x 13 paires x 2 modèles"
+    horizon: "moyenne(20, 40) - moyenne(5, 10), l'autre fenêtre étant fixe"
+
+combos:                            # section 2.2, plan fixé après la première expérience
+  fusions: "(somme(w x) + k mu) / (somme(w) + k), w = mobile 40 ou exponentielle 40"
+  juxtapositions: "BE + (mobile 10 rétrécie - BE) ; BE + mobile 40"
+  comparateur: "Bayes empirique du même modèle, 8 contrastes"
+  graines_xgb: [42, 1, 2, 3, 4]    # perte moyenne des 5 graines

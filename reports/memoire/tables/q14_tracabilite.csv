@@ -1,0 +1,7 @@
+Élément;Valeur
+Date;2026-12-28
+Commit Git;ccc0ace (+ modif. non commitées)
+Notebook;notebooks/04_memoire/C_temporel/q14_representation_historique.ipynb
+Configuration;config/q14_historique.yaml
+Fonctions;src/nhl_forecast/experiences/historique.py
+Prédictions;results/predictions/q14_historique/
