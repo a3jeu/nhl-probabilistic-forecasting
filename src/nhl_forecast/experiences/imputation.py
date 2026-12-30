@@ -437,7 +437,12 @@ class Bootstrap:
                 pd.DataFrame(boot / k, columns=diff.columns))  # fmt: skip
 
     def intervalles(self, diff: pd.DataFrame, niveau: float = 0.95) -> pd.DataFrame:
-        """IC simultanés (max-|t| sur la famille de contrastes) et IC individuels (percentiles)."""
+        """IC simultanés (max-|t| sur la famille de contrastes) et IC individuels (percentiles).
+
+        ``Confiance simultanée (%)`` : plus haut niveau auquel l'IC simultané exclut zéro. Elle
+        dépasse 95 % exactement quand l'IC simultané à 95 % exclut zéro. Ce n'est pas la
+        probabilité que la variante soit meilleure ; le sens est donné par le signe de l'écart.
+        """
         est, boot = self.distribution(diff)
         se = boot.std(ddof=1)
         t_max = ((boot - est).abs() / se).max(axis=1)
@@ -446,9 +451,39 @@ class Bootstrap:
         return pd.DataFrame({
             "Écart moyen": est, "Erreur type": se,
             "IC simultané bas": est - q * se, "IC simultané haut": est + q * se,
+            "Confiance simultanée (%)": confiance(est / se, t_max),
             "IC individuel bas": boot.quantile(a), "IC individuel haut": boot.quantile(1 - a),
             "q (max-t)": q, "Contrastes dans la famille": len(est),
         })  # fmt: skip
+
+    def t_max(self, diff: pd.DataFrame) -> pd.Series:
+        """Distribution bootstrap du plus grand |t| de la famille de contrastes ``diff``."""
+        est, boot = self.distribution(diff)
+        return ((boot - est).abs() / boot.std(ddof=1)).max(axis=1)
+
+
+def confiance(t: pd.Series, t_max: pd.Series) -> pd.Series:
+    """Part (%) des tirages où le plus grand |t| de la famille est inférieur à |t| observé."""
+    rangs = np.searchsorted(np.sort(t_max.to_numpy()), t.abs().to_numpy(), side="left")
+    return pd.Series(100 * rangs / len(t_max), index=t.index)
+
+
+def compacter(res: pd.DataFrame) -> pd.DataFrame:
+    """Version compacte pour affichage : un IC par colonne, confiances tronquées à 0,1.
+
+    La troncature (et non l'arrondi) évite d'afficher 95,0 quand le seuil n'est pas atteint.
+    """
+    out = res.copy()
+    for ic in ("IC simultané", "IC individuel"):
+        if f"{ic} bas" in out:
+            i = out.columns.get_loc(f"{ic} bas")
+            bas, haut = out.pop(f"{ic} bas"), out.pop(f"{ic} haut")
+            textes = [f"[{b:+.4f} ; {h:+.4f}]" for b, h in zip(bas, haut, strict=True)]
+            out.insert(i, f"{ic} 95 %", textes)
+    for c in [c for c in out if c.startswith("Confiance")]:
+        out[c] = [">99.9" if v >= 100 else f"{np.floor(round(v * 10, 6)) / 10:.1f}"
+                  for v in out[c]]  # fmt: skip
+    return out
 
 
 def plis_ameliores(preds: pd.DataFrame, variante: str, comparateur: str) -> int:

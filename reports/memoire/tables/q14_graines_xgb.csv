@@ -1,7 +1,7 @@
-Écart variante − référence;Écart moyen;Erreur type;IC individuel bas;IC individuel haut;Plis améliorés (/8);Borne haute au seuil du critère
-Graine 42;-0.00272;0.00079;-0.00426;-0.00119;8;-0.00031
-Graine 1;-0.00157;0.00067;-0.00286;-0.00023;7;0.00047
-Graine 2;-0.00175;0.0007;-0.0031;-0.00035;7;0.00039
-Graine 3;-0.00188;0.00074;-0.0033;-0.0004;7;0.00036
-Graine 4;-0.00159;0.00071;-0.00297;-0.00021;6;0.00058
-Moyenne des graines;-0.0019;0.0006;-0.00305;-0.00069;8;-6e-05
+Écart variante − référence;Écart moyen;Erreur type;IC individuel bas;IC individuel haut;Plis améliorés (/8);Borne haute au seuil du critère;Confiance au seuil du critère (%)
+Graine 42;-0.00272;0.00079;-0.00426;-0.00119;8;-0.00031;98.68
+Graine 1;-0.00157;0.00067;-0.00286;-0.00023;7;0.00047;71.17
+Graine 2;-0.00175;0.0007;-0.0031;-0.00035;7;0.00039;78.92
+Graine 3;-0.00188;0.00074;-0.0033;-0.0004;7;0.00036;81.7
+Graine 4;-0.00159;0.00071;-0.00297;-0.00021;6;0.00058;64.53
+Moyenne des graines;-0.0019;0.0006;-0.00305;-0.00069;8;-6e-05;96.28

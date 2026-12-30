@@ -1,63 +1,63 @@
-Contraste;Variante;Comparateur;Écart moyen;Erreur type;IC simultané bas;IC simultané haut;IC individuel bas;IC individuel haut;q (max-t);Contrastes dans la famille;Plis améliorés (/8);Critère atteint
-LR | Cumulative − réf.;LR | Cumulative;LR | Référence;-0.00368;0.00122;-0.00739;3e-05;-0.00608;-0.00131;3.04021;62;7;False
-LR | Mobile, 5 matchs − réf.;LR | Mobile, 5 matchs;LR | Référence;0.00314;0.00168;-0.00195;0.00824;-0.00031;0.00634;3.04021;62;2;False
-LR | Mobile, 10 matchs − réf.;LR | Mobile, 10 matchs;LR | Référence;-0.00145;0.00098;-0.00444;0.00154;-0.00346;0.00039;3.04021;62;6;False
-LR | Mobile, 20 matchs − réf.;LR | Mobile, 20 matchs;LR | Référence;-0.00354;0.00108;-0.00684;-0.00024;-0.00569;-0.00143;3.04021;62;8;True
-LR | Mobile, 40 matchs − réf.;LR | Mobile, 40 matchs;LR | Référence;-0.00616;0.00109;-0.00948;-0.00284;-0.00826;-0.004;3.04021;62;8;True
-LR | Exponentielle, h = 5 − réf.;LR | Exponentielle, h = 5;LR | Référence;-0.0014;0.00103;-0.00453;0.00172;-0.00344;0.00057;3.04021;62;6;False
-LR | Exponentielle, h = 10 − réf.;LR | Exponentielle, h = 10;LR | Référence;-0.00326;0.00099;-0.00627;-0.00025;-0.00519;-0.00129;3.04021;62;6;True
-LR | Exponentielle, h = 20 − réf.;LR | Exponentielle, h = 20;LR | Référence;-0.00397;0.00102;-0.00708;-0.00086;-0.00596;-0.00197;3.04021;62;7;True
-LR | Exponentielle, h = 40 − réf.;LR | Exponentielle, h = 40;LR | Référence;-0.00401;0.00109;-0.00733;-0.00069;-0.0061;-0.00188;3.04021;62;7;True
-LR | Logistique, k = 5 − réf.;LR | Logistique, k = 5;LR | Référence;0.00194;0.00138;-0.00227;0.00614;-0.00086;0.00455;3.04021;62;2;False
-LR | Logistique, k = 10 − réf.;LR | Logistique, k = 10;LR | Référence;-0.00153;0.00105;-0.00473;0.00167;-0.00359;0.0005;3.04021;62;6;False
-LR | Logistique, k = 20 − réf.;LR | Logistique, k = 20;LR | Référence;-0.00335;0.00111;-0.00673;3e-05;-0.00551;-0.00113;3.04021;62;6;False
-LR | Logistique, k = 40 − réf.;LR | Logistique, k = 40;LR | Référence;-0.00413;0.0011;-0.00747;-0.00079;-0.00626;-0.00195;3.04021;62;7;True
-LR | Par famille, tirs 5 / arrêts 5 − réf.;LR | Par famille, tirs 5 / arrêts 5;LR | Référence;-0.00127;0.00099;-0.00427;0.00173;-0.00328;0.00057;3.04021;62;5;False
-LR | Par famille, tirs 5 / arrêts 10 − réf.;LR | Par famille, tirs 5 / arrêts 10;LR | Référence;-0.00136;0.00098;-0.00436;0.00163;-0.00336;0.00047;3.04021;62;5;False
-LR | Par famille, tirs 5 / arrêts 20 − réf.;LR | Par famille, tirs 5 / arrêts 20;LR | Référence;-0.00135;0.00098;-0.00433;0.00162;-0.00334;0.00047;3.04021;62;5;False
-LR | Par famille, tirs 5 / arrêts 40 − réf.;LR | Par famille, tirs 5 / arrêts 40;LR | Référence;-0.00119;0.00096;-0.00412;0.00175;-0.00316;0.00061;3.04021;62;6;False
-LR | Par famille, tirs 10 / arrêts 5 − réf.;LR | Par famille, tirs 10 / arrêts 5;LR | Référence;-0.00136;0.00099;-0.00437;0.00164;-0.00339;0.00049;3.04021;62;6;False
-LR | Par famille, tirs 10 / arrêts 20 − réf.;LR | Par famille, tirs 10 / arrêts 20;LR | Référence;-0.00146;0.00098;-0.00444;0.00152;-0.00346;0.00037;3.04021;62;6;False
-LR | Par famille, tirs 10 / arrêts 40 − réf.;LR | Par famille, tirs 10 / arrêts 40;LR | Référence;-0.00153;0.00097;-0.00449;0.00142;-0.00352;0.00029;3.04021;62;6;False
-LR | Par famille, tirs 20 / arrêts 5 − réf.;LR | Par famille, tirs 20 / arrêts 5;LR | Référence;-0.00263;0.00096;-0.00556;0.0003;-0.00458;-0.00081;3.04021;62;7;False
-LR | Par famille, tirs 20 / arrêts 10 − réf.;LR | Par famille, tirs 20 / arrêts 10;LR | Référence;-0.00272;0.00096;-0.00563;0.0002;-0.00466;-0.0009;3.04021;62;7;False
-LR | Par famille, tirs 20 / arrêts 20 − réf.;LR | Par famille, tirs 20 / arrêts 20;LR | Référence;-0.00275;0.00095;-0.00565;0.00014;-0.00468;-0.00094;3.04021;62;7;False
-LR | Par famille, tirs 20 / arrêts 40 − réf.;LR | Par famille, tirs 20 / arrêts 40;LR | Référence;-0.0028;0.00095;-0.00568;8e-05;-0.0047;-0.00101;3.04021;62;7;False
-LR | Par famille, tirs 40 / arrêts 5 − réf.;LR | Par famille, tirs 40 / arrêts 5;LR | Référence;-0.00247;0.00095;-0.00536;0.00043;-0.0044;-0.00069;3.04021;62;7;False
-LR | Par famille, tirs 40 / arrêts 10 − réf.;LR | Par famille, tirs 40 / arrêts 10;LR | Référence;-0.00255;0.00095;-0.00544;0.00034;-0.00448;-0.00078;3.04021;62;7;False
-LR | Par famille, tirs 40 / arrêts 20 − réf.;LR | Par famille, tirs 40 / arrêts 20;LR | Référence;-0.00258;0.00095;-0.00546;0.0003;-0.0045;-0.00082;3.04021;62;7;False
-LR | Par famille, tirs 40 / arrêts 40 − réf.;LR | Par famille, tirs 40 / arrêts 40;LR | Référence;-0.00263;0.00094;-0.0055;0.00024;-0.00453;-0.00087;3.04021;62;7;False
-LR | Par statistique (victoire) − réf.;LR | Par statistique (victoire);LR | Référence;-0.00301;0.00108;-0.0063;0.00028;-0.0052;-0.00093;3.04021;62;6;False
-LR | Par statistique (persistance) − réf.;LR | Par statistique (persistance);LR | Référence;-0.00417;0.00104;-0.00733;-0.001;-0.00619;-0.00208;3.04021;62;8;True
-LR | Bayes empirique − réf.;LR | Bayes empirique;LR | Référence;-0.00815;0.0016;-0.01302;-0.00328;-0.01127;-0.00499;3.04021;62;7;True
-XGB | Cumulative − réf.;XGB | Cumulative;XGB | Référence;-0.00108;0.00069;-0.00318;0.00101;-0.00241;0.00026;3.04021;62;4;False
-XGB | Mobile, 5 matchs − réf.;XGB | Mobile, 5 matchs;XGB | Référence;0.00933;0.0014;0.00506;0.0136;0.00654;0.01204;3.04021;62;0;False
-XGB | Mobile, 10 matchs − réf.;XGB | Mobile, 10 matchs;XGB | Référence;0.00444;0.00094;0.00159;0.00729;0.00256;0.00624;3.04021;62;1;False
-XGB | Mobile, 20 matchs − réf.;XGB | Mobile, 20 matchs;XGB | Référence;0.00095;0.00088;-0.00172;0.00361;-0.00079;0.00265;3.04021;62;3;False
-XGB | Mobile, 40 matchs − réf.;XGB | Mobile, 40 matchs;XGB | Référence;-0.00154;0.00097;-0.0045;0.00141;-0.00352;0.00035;3.04021;62;5;False
-XGB | Exponentielle, h = 5 − réf.;XGB | Exponentielle, h = 5;XGB | Référence;0.00261;0.00096;-0.00031;0.00553;0.00071;0.00446;3.04021;62;0;False
-XGB | Exponentielle, h = 10 − réf.;XGB | Exponentielle, h = 10;XGB | Référence;0.00077;0.00084;-0.00178;0.00332;-0.00093;0.0024;3.04021;62;2;False
-XGB | Exponentielle, h = 20 − réf.;XGB | Exponentielle, h = 20;XGB | Référence;-0.00097;0.00067;-0.003;0.00107;-0.00228;0.00034;3.04021;62;5;False
-XGB | Exponentielle, h = 40 − réf.;XGB | Exponentielle, h = 40;XGB | Référence;-0.00095;0.00067;-0.00298;0.00108;-0.00225;0.00034;3.04021;62;6;False
-XGB | Logistique, k = 5 − réf.;XGB | Logistique, k = 5;XGB | Référence;0.00686;0.00131;0.00288;0.01085;0.00422;0.00938;3.04021;62;0;False
-XGB | Logistique, k = 10 − réf.;XGB | Logistique, k = 10;XGB | Référence;0.00313;0.00099;0.00013;0.00614;0.00118;0.00506;3.04021;62;0;False
-XGB | Logistique, k = 20 − réf.;XGB | Logistique, k = 20;XGB | Référence;0.0001;0.00081;-0.00235;0.00256;-0.00146;0.00167;3.04021;62;3;False
-XGB | Logistique, k = 40 − réf.;XGB | Logistique, k = 40;XGB | Référence;-0.00117;0.00068;-0.00323;0.00089;-0.00249;0.00017;3.04021;62;7;False
-XGB | Par famille, tirs 5 / arrêts 5 − réf.;XGB | Par famille, tirs 5 / arrêts 5;XGB | Référence;0.00408;0.00096;0.00117;0.00698;0.0022;0.00589;3.04021;62;1;False
-XGB | Par famille, tirs 5 / arrêts 10 − réf.;XGB | Par famille, tirs 5 / arrêts 10;XGB | Référence;0.00439;0.00096;0.00147;0.00731;0.00248;0.00623;3.04021;62;1;False
-XGB | Par famille, tirs 5 / arrêts 20 − réf.;XGB | Par famille, tirs 5 / arrêts 20;XGB | Référence;0.00407;0.00094;0.00122;0.00691;0.00221;0.00587;3.04021;62;1;False
-XGB | Par famille, tirs 5 / arrêts 40 − réf.;XGB | Par famille, tirs 5 / arrêts 40;XGB | Référence;0.00427;0.00095;0.00137;0.00717;0.00237;0.00609;3.04021;62;1;False
-XGB | Par famille, tirs 10 / arrêts 5 − réf.;XGB | Par famille, tirs 10 / arrêts 5;XGB | Référence;0.00442;0.00091;0.00164;0.00719;0.0026;0.00617;3.04021;62;1;False
-XGB | Par famille, tirs 10 / arrêts 20 − réf.;XGB | Par famille, tirs 10 / arrêts 20;XGB | Référence;0.00477;0.00093;0.00196;0.00759;0.00292;0.00654;3.04021;62;1;False
-XGB | Par famille, tirs 10 / arrêts 40 − réf.;XGB | Par famille, tirs 10 / arrêts 40;XGB | Référence;0.00399;0.00095;0.0011;0.00687;0.0021;0.00582;3.04021;62;1;False
-XGB | Par famille, tirs 20 / arrêts 5 − réf.;XGB | Par famille, tirs 20 / arrêts 5;XGB | Référence;0.00367;0.00088;0.00099;0.00635;0.00192;0.00537;3.04021;62;1;False
-XGB | Par famille, tirs 20 / arrêts 10 − réf.;XGB | Par famille, tirs 20 / arrêts 10;XGB | Référence;0.0036;0.0009;0.00087;0.00632;0.00182;0.00532;3.04021;62;1;False
-XGB | Par famille, tirs 20 / arrêts 20 − réf.;XGB | Par famille, tirs 20 / arrêts 20;XGB | Référence;0.00354;0.00089;0.00084;0.00624;0.00177;0.00524;3.04021;62;1;False
-XGB | Par famille, tirs 20 / arrêts 40 − réf.;XGB | Par famille, tirs 20 / arrêts 40;XGB | Référence;0.00356;0.00088;0.00089;0.00623;0.00181;0.00525;3.04021;62;1;False
-XGB | Par famille, tirs 40 / arrêts 5 − réf.;XGB | Par famille, tirs 40 / arrêts 5;XGB | Référence;0.00225;0.00073;4e-05;0.00446;0.0008;0.00363;3.04021;62;1;False
-XGB | Par famille, tirs 40 / arrêts 10 − réf.;XGB | Par famille, tirs 40 / arrêts 10;XGB | Référence;0.00235;0.00074;0.0001;0.0046;0.00089;0.00377;3.04021;62;1;False
-XGB | Par famille, tirs 40 / arrêts 20 − réf.;XGB | Par famille, tirs 40 / arrêts 20;XGB | Référence;0.0022;0.00074;-5e-05;0.00444;0.00073;0.0036;3.04021;62;2;False
-XGB | Par famille, tirs 40 / arrêts 40 − réf.;XGB | Par famille, tirs 40 / arrêts 40;XGB | Référence;0.00222;0.00076;-9e-05;0.00453;0.00071;0.00368;3.04021;62;2;False
-XGB | Par statistique (victoire) − réf.;XGB | Par statistique (victoire);XGB | Référence;-0.0017;0.00069;-0.00381;0.00041;-0.00309;-0.00037;3.04021;62;7;False
-XGB | Par statistique (persistance) − réf.;XGB | Par statistique (persistance);XGB | Référence;-0.00092;0.00065;-0.00291;0.00106;-0.00221;0.00034;3.04021;62;5;False
-XGB | Bayes empirique − réf.;XGB | Bayes empirique;XGB | Référence;-0.00272;0.00079;-0.00513;-0.00031;-0.00426;-0.00119;3.04021;62;8;True
+Contraste;Variante;Comparateur;Écart moyen;Erreur type;IC simultané bas;IC simultané haut;Confiance simultanée (%);IC individuel bas;IC individuel haut;q (max-t);Contrastes dans la famille;Plis améliorés (/8);Critère atteint
+LR | Cumulative − réf.;LR | Cumulative;LR | Référence;-0.00368;0.00122;-0.00739;3e-05;94.74;-0.00608;-0.00131;3.04021;62;7;False
+LR | Mobile, 5 matchs − réf.;LR | Mobile, 5 matchs;LR | Référence;0.00314;0.00168;-0.00195;0.00824;39.44;-0.00031;0.00634;3.04021;62;2;False
+LR | Mobile, 10 matchs − réf.;LR | Mobile, 10 matchs;LR | Référence;-0.00145;0.00098;-0.00444;0.00154;12.34;-0.00346;0.00039;3.04021;62;6;False
+LR | Mobile, 20 matchs − réf.;LR | Mobile, 20 matchs;LR | Référence;-0.00354;0.00108;-0.00684;-0.00024;97.4;-0.00569;-0.00143;3.04021;62;8;True
+LR | Mobile, 40 matchs − réf.;LR | Mobile, 40 matchs;LR | Référence;-0.00616;0.00109;-0.00948;-0.00284;100.0;-0.00826;-0.004;3.04021;62;8;True
+LR | Exponentielle, h = 5 − réf.;LR | Exponentielle, h = 5;LR | Référence;-0.0014;0.00103;-0.00453;0.00172;7.6;-0.00344;0.00057;3.04021;62;6;False
+LR | Exponentielle, h = 10 − réf.;LR | Exponentielle, h = 10;LR | Référence;-0.00326;0.00099;-0.00627;-0.00025;97.67;-0.00519;-0.00129;3.04021;62;6;True
+LR | Exponentielle, h = 20 − réf.;LR | Exponentielle, h = 20;LR | Référence;-0.00397;0.00102;-0.00708;-0.00086;99.73;-0.00596;-0.00197;3.04021;62;7;True
+LR | Exponentielle, h = 40 − réf.;LR | Exponentielle, h = 40;LR | Référence;-0.00401;0.00109;-0.00733;-0.00069;99.39;-0.0061;-0.00188;3.04021;62;7;True
+LR | Logistique, k = 5 − réf.;LR | Logistique, k = 5;LR | Référence;0.00194;0.00138;-0.00227;0.00614;9.0;-0.00086;0.00455;3.04021;62;2;False
+LR | Logistique, k = 10 − réf.;LR | Logistique, k = 10;LR | Référence;-0.00153;0.00105;-0.00473;0.00167;11.37;-0.00359;0.0005;3.04021;62;6;False
+LR | Logistique, k = 20 − réf.;LR | Logistique, k = 20;LR | Référence;-0.00335;0.00111;-0.00673;3e-05;94.6;-0.00551;-0.00113;3.04021;62;6;False
+LR | Logistique, k = 40 − réf.;LR | Logistique, k = 40;LR | Référence;-0.00413;0.0011;-0.00747;-0.00079;99.56;-0.00626;-0.00195;3.04021;62;7;True
+LR | Par famille, tirs 5 / arrêts 5 − réf.;LR | Par famille, tirs 5 / arrêts 5;LR | Référence;-0.00127;0.00099;-0.00427;0.00173;4.83;-0.00328;0.00057;3.04021;62;5;False
+LR | Par famille, tirs 5 / arrêts 10 − réf.;LR | Par famille, tirs 5 / arrêts 10;LR | Référence;-0.00136;0.00098;-0.00436;0.00163;8.37;-0.00336;0.00047;3.04021;62;5;False
+LR | Par famille, tirs 5 / arrêts 20 − réf.;LR | Par famille, tirs 5 / arrêts 20;LR | Référence;-0.00135;0.00098;-0.00433;0.00162;8.32;-0.00334;0.00047;3.04021;62;5;False
+LR | Par famille, tirs 5 / arrêts 40 − réf.;LR | Par famille, tirs 5 / arrêts 40;LR | Référence;-0.00119;0.00096;-0.00412;0.00175;3.42;-0.00316;0.00061;3.04021;62;6;False
+LR | Par famille, tirs 10 / arrêts 5 − réf.;LR | Par famille, tirs 10 / arrêts 5;LR | Référence;-0.00136;0.00099;-0.00437;0.00164;8.18;-0.00339;0.00049;3.04021;62;6;False
+LR | Par famille, tirs 10 / arrêts 20 − réf.;LR | Par famille, tirs 10 / arrêts 20;LR | Référence;-0.00146;0.00098;-0.00444;0.00152;13.06;-0.00346;0.00037;3.04021;62;6;False
+LR | Par famille, tirs 10 / arrêts 40 − réf.;LR | Par famille, tirs 10 / arrêts 40;LR | Référence;-0.00153;0.00097;-0.00449;0.00142;18.29;-0.00352;0.00029;3.04021;62;6;False
+LR | Par famille, tirs 20 / arrêts 5 − réf.;LR | Par famille, tirs 20 / arrêts 5;LR | Référence;-0.00263;0.00096;-0.00556;0.0003;88.05;-0.00458;-0.00081;3.04021;62;7;False
+LR | Par famille, tirs 20 / arrêts 10 − réf.;LR | Par famille, tirs 20 / arrêts 10;LR | Référence;-0.00272;0.00096;-0.00563;0.0002;90.93;-0.00466;-0.0009;3.04021;62;7;False
+LR | Par famille, tirs 20 / arrêts 20 − réf.;LR | Par famille, tirs 20 / arrêts 20;LR | Référence;-0.00275;0.00095;-0.00565;0.00014;92.22;-0.00468;-0.00094;3.04021;62;7;False
+LR | Par famille, tirs 20 / arrêts 40 − réf.;LR | Par famille, tirs 20 / arrêts 40;LR | Référence;-0.0028;0.00095;-0.00568;8e-05;93.71;-0.0047;-0.00101;3.04021;62;7;False
+LR | Par famille, tirs 40 / arrêts 5 − réf.;LR | Par famille, tirs 40 / arrêts 5;LR | Référence;-0.00247;0.00095;-0.00536;0.00043;83.3;-0.0044;-0.00069;3.04021;62;7;False
+LR | Par famille, tirs 40 / arrêts 10 − réf.;LR | Par famille, tirs 40 / arrêts 10;LR | Référence;-0.00255;0.00095;-0.00544;0.00034;86.69;-0.00448;-0.00078;3.04021;62;7;False
+LR | Par famille, tirs 40 / arrêts 20 − réf.;LR | Par famille, tirs 40 / arrêts 20;LR | Référence;-0.00258;0.00095;-0.00546;0.0003;88.02;-0.0045;-0.00082;3.04021;62;7;False
+LR | Par famille, tirs 40 / arrêts 40 − réf.;LR | Par famille, tirs 40 / arrêts 40;LR | Référence;-0.00263;0.00094;-0.0055;0.00024;89.74;-0.00453;-0.00087;3.04021;62;7;False
+LR | Par statistique (victoire) − réf.;LR | Par statistique (victoire);LR | Référence;-0.00301;0.00108;-0.0063;0.00028;89.53;-0.0052;-0.00093;3.04021;62;6;False
+LR | Par statistique (persistance) − réf.;LR | Par statistique (persistance);LR | Référence;-0.00417;0.00104;-0.00733;-0.001;99.84;-0.00619;-0.00208;3.04021;62;8;True
+LR | Bayes empirique − réf.;LR | Bayes empirique;LR | Référence;-0.00815;0.0016;-0.01302;-0.00328;100.0;-0.01127;-0.00499;3.04021;62;7;True
+XGB | Cumulative − réf.;XGB | Cumulative;XGB | Référence;-0.00108;0.00069;-0.00318;0.00101;17.89;-0.00241;0.00026;3.04021;62;4;False
+XGB | Mobile, 5 matchs − réf.;XGB | Mobile, 5 matchs;XGB | Référence;0.00933;0.0014;0.00506;0.0136;100.0;0.00654;0.01204;3.04021;62;0;False
+XGB | Mobile, 10 matchs − réf.;XGB | Mobile, 10 matchs;XGB | Référence;0.00444;0.00094;0.00159;0.00729;99.98;0.00256;0.00624;3.04021;62;1;False
+XGB | Mobile, 20 matchs − réf.;XGB | Mobile, 20 matchs;XGB | Référence;0.00095;0.00088;-0.00172;0.00361;1.05;-0.00079;0.00265;3.04021;62;3;False
+XGB | Mobile, 40 matchs − réf.;XGB | Mobile, 40 matchs;XGB | Référence;-0.00154;0.00097;-0.0045;0.00141;18.99;-0.00352;0.00035;3.04021;62;5;False
+XGB | Exponentielle, h = 5 − réf.;XGB | Exponentielle, h = 5;XGB | Référence;0.00261;0.00096;-0.00031;0.00553;87.67;0.00071;0.00446;3.04021;62;0;False
+XGB | Exponentielle, h = 10 − réf.;XGB | Exponentielle, h = 10;XGB | Référence;0.00077;0.00084;-0.00178;0.00332;0.12;-0.00093;0.0024;3.04021;62;2;False
+XGB | Exponentielle, h = 20 − réf.;XGB | Exponentielle, h = 20;XGB | Référence;-0.00097;0.00067;-0.003;0.00107;11.27;-0.00228;0.00034;3.04021;62;5;False
+XGB | Exponentielle, h = 40 − réf.;XGB | Exponentielle, h = 40;XGB | Référence;-0.00095;0.00067;-0.00298;0.00108;10.06;-0.00225;0.00034;3.04021;62;6;False
+XGB | Logistique, k = 5 − réf.;XGB | Logistique, k = 5;XGB | Référence;0.00686;0.00131;0.00288;0.01085;100.0;0.00422;0.00938;3.04021;62;0;False
+XGB | Logistique, k = 10 − réf.;XGB | Logistique, k = 10;XGB | Référence;0.00313;0.00099;0.00013;0.00614;96.61;0.00118;0.00506;3.04021;62;0;False
+XGB | Logistique, k = 20 − réf.;XGB | Logistique, k = 20;XGB | Référence;0.0001;0.00081;-0.00235;0.00256;0.0;-0.00146;0.00167;3.04021;62;3;False
+XGB | Logistique, k = 40 − réf.;XGB | Logistique, k = 40;XGB | Référence;-0.00117;0.00068;-0.00323;0.00089;28.61;-0.00249;0.00017;3.04021;62;7;False
+XGB | Par famille, tirs 5 / arrêts 5 − réf.;XGB | Par famille, tirs 5 / arrêts 5;XGB | Référence;0.00408;0.00096;0.00117;0.00698;99.94;0.0022;0.00589;3.04021;62;1;False
+XGB | Par famille, tirs 5 / arrêts 10 − réf.;XGB | Par famille, tirs 5 / arrêts 10;XGB | Référence;0.00439;0.00096;0.00147;0.00731;99.97;0.00248;0.00623;3.04021;62;1;False
+XGB | Par famille, tirs 5 / arrêts 20 − réf.;XGB | Par famille, tirs 5 / arrêts 20;XGB | Référence;0.00407;0.00094;0.00122;0.00691;99.94;0.00221;0.00587;3.04021;62;1;False
+XGB | Par famille, tirs 5 / arrêts 40 − réf.;XGB | Par famille, tirs 5 / arrêts 40;XGB | Référence;0.00427;0.00095;0.00137;0.00717;99.95;0.00237;0.00609;3.04021;62;1;False
+XGB | Par famille, tirs 10 / arrêts 5 − réf.;XGB | Par famille, tirs 10 / arrêts 5;XGB | Référence;0.00442;0.00091;0.00164;0.00719;99.99;0.0026;0.00617;3.04021;62;1;False
+XGB | Par famille, tirs 10 / arrêts 20 − réf.;XGB | Par famille, tirs 10 / arrêts 20;XGB | Référence;0.00477;0.00093;0.00196;0.00759;100.0;0.00292;0.00654;3.04021;62;1;False
+XGB | Par famille, tirs 10 / arrêts 40 − réf.;XGB | Par famille, tirs 10 / arrêts 40;XGB | Référence;0.00399;0.00095;0.0011;0.00687;99.9;0.0021;0.00582;3.04021;62;1;False
+XGB | Par famille, tirs 20 / arrêts 5 − réf.;XGB | Par famille, tirs 20 / arrêts 5;XGB | Référence;0.00367;0.00088;0.00099;0.00635;99.9;0.00192;0.00537;3.04021;62;1;False
+XGB | Par famille, tirs 20 / arrêts 10 − réf.;XGB | Par famille, tirs 20 / arrêts 10;XGB | Référence;0.0036;0.0009;0.00087;0.00632;99.86;0.00182;0.00532;3.04021;62;1;False
+XGB | Par famille, tirs 20 / arrêts 20 − réf.;XGB | Par famille, tirs 20 / arrêts 20;XGB | Référence;0.00354;0.00089;0.00084;0.00624;99.84;0.00177;0.00524;3.04021;62;1;False
+XGB | Par famille, tirs 20 / arrêts 40 − réf.;XGB | Par famille, tirs 20 / arrêts 40;XGB | Référence;0.00356;0.00088;0.00089;0.00623;99.88;0.00181;0.00525;3.04021;62;1;False
+XGB | Par famille, tirs 40 / arrêts 5 − réf.;XGB | Par famille, tirs 40 / arrêts 5;XGB | Référence;0.00225;0.00073;4e-05;0.00446;95.82;0.0008;0.00363;3.04021;62;1;False
+XGB | Par famille, tirs 40 / arrêts 10 − réf.;XGB | Par famille, tirs 40 / arrêts 10;XGB | Référence;0.00235;0.00074;0.0001;0.0046;96.74;0.00089;0.00377;3.04021;62;1;False
+XGB | Par famille, tirs 40 / arrêts 20 − réf.;XGB | Par famille, tirs 40 / arrêts 20;XGB | Référence;0.0022;0.00074;-5e-05;0.00444;93.98;0.00073;0.0036;3.04021;62;2;False
+XGB | Par famille, tirs 40 / arrêts 40 − réf.;XGB | Par famille, tirs 40 / arrêts 40;XGB | Référence;0.00222;0.00076;-9e-05;0.00453;92.91;0.00071;0.00368;3.04021;62;2;False
+XGB | Par statistique (victoire) − réf.;XGB | Par statistique (victoire);XGB | Référence;-0.0017;0.00069;-0.00381;0.00041;77.52;-0.00309;-0.00037;3.04021;62;7;False
+XGB | Par statistique (persistance) − réf.;XGB | Par statistique (persistance);XGB | Référence;-0.00092;0.00065;-0.00291;0.00106;9.6;-0.00221;0.00034;3.04021;62;5;False
+XGB | Bayes empirique − réf.;XGB | Bayes empirique;XGB | Référence;-0.00272;0.00079;-0.00513;-0.00031;98.68;-0.00426;-0.00119;3.04021;62;8;True
