@@ -1,8 +1,11 @@
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from nhl_forecast.experiences.historique import AJOUTS, COMBOS, COMMUNES, FAMILLES, REF
+from nhl_forecast.experiences.historique import REF, VARIANTES, BayesEmpirique, Fixe
+from nhl_forecast.experiences.imputation import indicateurs_distincts
 from nhl_forecast.experiences.walkforward import nom_fichier
 from nhl_forecast.features.historique import (
     constante_retrecissement,
@@ -95,5 +98,27 @@ def test_correlations_ignore_nan():
 
 
 def test_noms_de_fichiers_uniques():
-    noms = [REF, *COMMUNES, *FAMILLES, *AJOUTS, *COMBOS]
+    noms = [REF, *VARIANTES]
     assert len({nom_fichier("LR", n) for n in noms}) == len(noms)
+    assert len(VARIANTES) == len(set(VARIANTES)) == 31
+
+
+def test_indicateurs_distincts():
+    a, b = np.array([1, 0, 0, 1], bool), np.array([0, 1, 0, 0], bool)
+    ind = np.column_stack([a, np.zeros(4, bool), b, a, np.ones(4, bool)])
+    assert indicateurs_distincts(ind).tolist() == [0, 2]  # constantes et doublon retirés
+
+
+def test_absences_avant_retrecissement():
+    """Le rétrécissement comble la valeur, mais l'absence d'historique reste signalée."""
+    n_obs = np.array([[0, 5], [3, 0], [4, 4], [2, 2]])
+    cumul = np.where(n_obs == 0, np.nan, 1.0)
+    h = SimpleNamespace(V={"C": cumul}, n_obs=n_obs, stats=["a", "b"], brut=np.ones((4, 2)),
+                        groupes=np.array([1, 1, 2, 2]), iL=np.array([0, 2]), iR=np.array([1, 3]),
+                        contexte=np.zeros((2, 2)), contexte_absent=np.zeros((4, 2), bool),
+                        ecart=lambda c: cumul[[0, 2]] - cumul[[1, 3]])  # fmt: skip
+    attendu = [[1, 0, 0, 0, 0, 1, 0, 0], [0] * 8]  # match 1 : a absent (local), b (visiteur)
+    for rep in (BayesEmpirique(h, "BE"), Fixe(h, "C", ["C"])):
+        X, choix = rep.matrice(np.array([0, 1]))
+        assert rep.absences(choix).astype(int).tolist() == attendu
+        assert np.isnan(X[0]).any() == (rep.nom == "C")

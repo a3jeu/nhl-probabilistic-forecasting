@@ -167,31 +167,41 @@ def bootstrap_matchs(diff: pd.DataFrame, plis: pd.Series, n_boot: int = 10_000,
             pd.DataFrame(boot / len(groupes), columns=diff.columns))  # fmt: skip
 
 
+def resumer_ecarts(diff: pd.DataFrame, plis: pd.Series, niveau: float = 0.95,
+                   n_boot: int = 10_000, graine: int = 42) -> pd.DataFrame:  # fmt: skip
+    """Écart moyen, intervalle percentile, confiance et plis où l'écart est négatif.
+
+    Une ligne par colonne de ``diff`` (voir :func:`bootstrap_matchs`). ``COL_CONFIANCE`` : part
+    des tirages où l'écart moyen est négatif.
+    """
+    est, boot = bootstrap_matchs(diff, plis, n_boot, graine)
+    par_pli = diff.groupby(plis.loc[diff.index]).mean()
+    a, ic = (1 - niveau) / 2, f"IC {100 * niveau:g} %"
+    return pd.DataFrame({
+        "Écart moyen": est, f"{ic} bas": boot.quantile(a), f"{ic} haut": boot.quantile(1 - a),
+        COL_CONFIANCE: 100 * (boot < 0).mean(),
+        f"Plis améliorés (/{len(par_pli)})": (par_pli < 0).sum(),
+    }, index=diff.columns).rename_axis("Contraste")  # fmt: skip
+
+
 def evaluer_contrastes(pertes: pd.DataFrame, plis: pd.Series,
-                      contrastes: list[tuple[str, str, str]], plis_min: int = 6,
-                      niveau: float = 0.95, n_boot: int = 10_000,
-                      graine: int = 42) -> pd.DataFrame:  # fmt: skip
+                       contrastes: list[tuple[str, str, str]], plis_min: int = 6,
+                       niveau: float = 0.95, n_boot: int = 10_000,
+                       graine: int = 42) -> pd.DataFrame:  # fmt: skip
     """Applique le critère de décision des fiches à des contrastes variante − comparateur.
 
     ``pertes`` : log loss par match (lignes) et par configuration (colonnes) ; ``contrastes`` :
     triplets ``(étiquette, variante, comparateur)``. ``Critère atteint`` : log loss plus faible
     sur au moins ``plis_min`` plis **et** intervalle percentile à ``niveau`` entièrement
-    négatif. ``COL_CONFIANCE`` : part des tirages où l'écart moyen est négatif.
+    négatif. Autres colonnes : voir :func:`resumer_ecarts`.
     """
     diff = pd.DataFrame({e: pertes[v] - pertes[r] for e, v, r in contrastes})
-    est, boot = bootstrap_matchs(diff, plis, n_boot, graine)
-    par_pli = diff.groupby(plis.loc[diff.index]).mean()
-    a, ic = (1 - niveau) / 2, f"IC {100 * niveau:g} %"
-    col_plis = f"Plis améliorés (/{len(par_pli)})"
-    out = pd.DataFrame({
-        "Variante": [v for _, v, _ in contrastes], "Comparateur": [r for _, _, r in contrastes],
-        "Écart moyen": est.to_numpy(),
-        f"{ic} bas": boot.quantile(a).to_numpy(), f"{ic} haut": boot.quantile(1 - a).to_numpy(),
-        COL_CONFIANCE: 100 * (boot < 0).mean().to_numpy(),
-        col_plis: (par_pli < 0).sum().to_numpy(),
-    }, index=diff.columns)  # fmt: skip
-    out["Critère atteint"] = (out[col_plis] >= plis_min) & (out[f"{ic} haut"] < 0)
-    return out.rename_axis("Contraste").reset_index()
+    out = resumer_ecarts(diff, plis, niveau, n_boot, graine)
+    col_plis = next(c for c in out if c.startswith("Plis améliorés"))
+    out["Critère atteint"] = (out[col_plis] >= plis_min) & (out[f"IC {100 * niveau:g} % haut"] < 0)
+    out.insert(0, "Variante", [v for _, v, _ in contrastes])
+    out.insert(1, "Comparateur", [r for _, _, r in contrastes])
+    return out.reset_index()
 
 
 def retenir_variante(res: pd.DataFrame, log_loss: pd.Series, reference: str) -> str:

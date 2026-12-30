@@ -9,6 +9,11 @@ Matchs joués (minimum des deux équipes);Variante;Comparateur;Écart moyen;Matc
 10–19;LR | Cumulative;LR | Référence;-0.00934;1259
 20–39;LR | Cumulative;LR | Référence;-0.00153;2520
 40 et +;LR | Cumulative;LR | Référence;-0.00079;4555
+0–2;LR | Mobile, 40 matchs;LR | Référence;-0.01721;423
+3–9;LR | Mobile, 40 matchs;LR | Référence;-0.0118;901
+10–19;LR | Mobile, 40 matchs;LR | Référence;-0.0078;1259
+20–39;LR | Mobile, 40 matchs;LR | Référence;-0.00367;2520
+40 et +;LR | Mobile, 40 matchs;LR | Référence;-0.0044;4555
 0–2;LR | Par statistique (victoire);LR | Référence;-0.01441;423
 3–9;LR | Par statistique (victoire);LR | Référence;-0.00826;901
 10–19;LR | Par statistique (victoire);LR | Référence;-0.00477;1259
@@ -19,23 +24,28 @@ Matchs joués (minimum des deux équipes);Variante;Comparateur;Écart moyen;Matc
 10–19;LR | Par statistique (persistance);LR | Référence;-0.00656;1259
 20–39;LR | Par statistique (persistance);LR | Référence;-0.00365;2520
 40 et +;LR | Par statistique (persistance);LR | Référence;-0.00286;4555
-0–2;XGB | Bayes empirique;XGB | Référence;-0.00831;423
-3–9;XGB | Bayes empirique;XGB | Référence;-0.00925;901
-10–19;XGB | Bayes empirique;XGB | Référence;-0.00134;1259
-20–39;XGB | Bayes empirique;XGB | Référence;-0.00274;2520
-40 et +;XGB | Bayes empirique;XGB | Référence;-0.00127;4555
-0–2;XGB | Cumulative;XGB | Référence;-0.00478;423
-3–9;XGB | Cumulative;XGB | Référence;-0.00183;901
-10–19;XGB | Cumulative;XGB | Référence;-0.00069;1259
-20–39;XGB | Cumulative;XGB | Référence;-0.00134;2520
-40 et +;XGB | Cumulative;XGB | Référence;-0.00074;4555
-0–2;XGB | Par statistique (victoire);XGB | Référence;-0.00554;423
-3–9;XGB | Par statistique (victoire);XGB | Référence;0.00076;901
-10–19;XGB | Par statistique (victoire);XGB | Référence;-0.0028;1259
-20–39;XGB | Par statistique (victoire);XGB | Référence;-0.00317;2520
-40 et +;XGB | Par statistique (victoire);XGB | Référence;-0.00069;4555
-0–2;XGB | Par statistique (persistance);XGB | Référence;8e-05;423
-3–9;XGB | Par statistique (persistance);XGB | Référence;-0.00172;901
-10–19;XGB | Par statistique (persistance);XGB | Référence;0.00044;1259
-20–39;XGB | Par statistique (persistance);XGB | Référence;-0.00226;2520
-40 et +;XGB | Par statistique (persistance);XGB | Référence;-0.00048;4555
+0–2;XGB | Bayes empirique;XGB | Référence;-0.00803;423
+3–9;XGB | Bayes empirique;XGB | Référence;-0.00825;901
+10–19;XGB | Bayes empirique;XGB | Référence;-0.00087;1259
+20–39;XGB | Bayes empirique;XGB | Référence;-0.00082;2520
+40 et +;XGB | Bayes empirique;XGB | Référence;-0.00059;4555
+0–2;XGB | Cumulative;XGB | Référence;-0.00376;423
+3–9;XGB | Cumulative;XGB | Référence;-0.00538;901
+10–19;XGB | Cumulative;XGB | Référence;-0.00207;1259
+20–39;XGB | Cumulative;XGB | Référence;-6e-05;2520
+40 et +;XGB | Cumulative;XGB | Référence;0.00094;4555
+0–2;XGB | Mobile, 40 matchs;XGB | Référence;-0.00251;423
+3–9;XGB | Mobile, 40 matchs;XGB | Référence;-3e-05;901
+10–19;XGB | Mobile, 40 matchs;XGB | Référence;0.00129;1259
+20–39;XGB | Mobile, 40 matchs;XGB | Référence;-0.0004;2520
+40 et +;XGB | Mobile, 40 matchs;XGB | Référence;-0.00033;4555
+0–2;XGB | Par statistique (victoire);XGB | Référence;-0.00173;423
+3–9;XGB | Par statistique (victoire);XGB | Référence;-0.00047;901
+10–19;XGB | Par statistique (victoire);XGB | Référence;-0.00119;1259
+20–39;XGB | Par statistique (victoire);XGB | Référence;-9e-05;2520
+40 et +;XGB | Par statistique (victoire);XGB | Référence;0.00072;4555
+0–2;XGB | Par statistique (persistance);XGB | Référence;0.00237;423
+3–9;XGB | Par statistique (persistance);XGB | Référence;-0.003;901
+10–19;XGB | Par statistique (persistance);XGB | Référence;0.00163;1259
+20–39;XGB | Par statistique (persistance);XGB | Référence;-0.00147;2520
+40 et +;XGB | Par statistique (persistance);XGB | Référence;0.00069;4555

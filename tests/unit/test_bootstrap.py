@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+from nhl_forecast.evaluation.comparaison import texte_confiance
 from nhl_forecast.experiences.imputation import Bootstrap, compacter
 
 
@@ -36,3 +37,15 @@ def test_compacter_tronque():
     out = compacter(res)
     assert list(out["Confiance simultanée (%)"]) == ["94.9", "95.0", ">99.9"]
     assert out["IC simultané 95 %"].iloc[0] == "[-0.2000 ; +0.1000]"
+
+
+def test_confiance_meilleure_suit_le_signe_de_l_ecart():
+    boot, diff = _cas()
+    c = boot.confiance_meilleure(diff)
+    assert c["c0"] > 99 and c["c12"] < 1  # écart négatif = variante meilleure
+    np.testing.assert_allclose(boot.confiance_meilleure(-diff), 100 - c)
+
+
+def test_texte_confiance():
+    valeurs = [np.nan, 0.0, 0.1, 94.99, 99.99, 100.0]
+    assert [texte_confiance(v) for v in valeurs] == ["—", "<0.1", "0.1", "94.9", "99.9", ">99.9"]

@@ -1,20 +1,20 @@
 """Q14 — Représentation de l'historique (mémoire, section C).
 
-Compare la référence (cumul de saison + moyenne mobile sur 10 matchs, 1 060 variables) à des
-représentations à **un** résumé par statistique (531 variables) : 13 noyaux communs, 15
-combinaisons de fenêtres par famille (volumes de tirs × % d'arrêts), et trois ajouts à la fiche :
+Compare la référence (cumul de saison + moyenne mobile sur 10 matchs, 1 060 variables) à 31
+représentations de 531 variables :
 
-- ``S_vic``  : pour chaque statistique, noyau dont l'écart local − visiteur est le plus corrélé
+- 13 noyaux communs à toutes les statistiques (cumul, mobile, exponentielle, logistique) ;
+- 15 combinaisons de fenêtres par famille (volumes de tirs × % d'arrêts, 10 matchs ailleurs) ;
+- ``S_VIC``  : pour chaque statistique, noyau dont l'écart local − visiteur est le plus corrélé
   (en valeur absolue) à la victoire locale (principe de Berrar et al., 2024) ;
-- ``S_stat`` : pour chaque statistique, noyau le plus corrélé à la valeur de cette même
+- ``S_STAT`` : pour chaque statistique, noyau le plus corrélé à la valeur de cette même
   statistique au match suivant (persistance) ;
 - ``BE``     : cumul rétréci vers la moyenne de la ligue, (somme + k·mu) / (n + k), avec un k
   propre à chaque statistique (Bayes empirique ; Efron et Morris, 1975 ; Franks et al., 2016).
 
-Les choix de ces trois variantes sont appris sur les données d'ajustement de chaque pli.
-
-Expérience complémentaire (:func:`combinaisons`) : Bayes empirique combiné à un historique
-récent, en un seul résumé par statistique (fusion) ou en deux (juxtaposition).
+Les choix de noyau, mu et k sont appris sur les données d'ajustement de chaque pli. Chaque
+représentation signale aussi ses valeurs absentes par côté, établies **avant** le
+rétrécissement (indicateurs d'absence de XGBoost, voir ``experiences.walkforward``).
 
     from nhl_forecast.experiences.historique import preparer, representations
 """
@@ -45,8 +45,6 @@ from nhl_forecast.features.historique import (
     mobile,
     nombre_observations,
     resumer,
-    retrecir,
-    sommes_ponderees,
 )
 
 HORIZONS = (5, 10, 20, 40)
@@ -55,7 +53,7 @@ NOYAUX: list[Noyau] = [cumulatif(), *(f(h) for f in (mobile, exponentiel, logist
 CODES = [n.code for n in NOYAUX]
 DERNIERE_SAISON = 2023  # 2024-25 et 2025-26 réservées à l'évaluation finale
 
-# Familles figées avant l'expérience
+# Familles de statistiques
 ARRETS = ["percentages__savePct5v5"]
 _MP_TIRS = ["shotsOnGoal", "shotAttempts", "unblockedShotAttempts"]
 _MP_TIRS_AJUSTES = ["scoreAdjustedShotsAttempts", "scoreAdjustedUnblockedShotAttempts"]
@@ -79,6 +77,7 @@ class Historiques:
     stats: list[str]
     V: dict[str, np.ndarray]  # code du noyau → équipes-matchs × statistiques
     contexte: np.ndarray  # écarts : repos, matchs joués
+    contexte_absent: np.ndarray  # équipes-matchs × 2 : repos, matchs joués manquants
     brut: np.ndarray  # valeurs du match lui-même (cible de S_stat, estimation de k)
     n_obs: np.ndarray
     joues: np.ndarray  # matchs déjà joués, par équipe-match
@@ -128,6 +127,7 @@ def preparer() -> Historiques:
     iL, iR = (ligne.loc[[(g, d) for g in matchs["gameId"]]].to_numpy() for d in (1, 0))
     return Historiques(
         matchs=matchs, plis=plis, stats=stats, V=V, contexte=ctx[iL] - ctx[iR],
+        contexte_absent=np.isnan(ctx),
         brut=eq[stats].to_numpy(float), n_obs=nombre_observations(eq, stats),
         joues=av["matchs_joues"].to_numpy(),
         groupes=(eq["saison"] * 1000 + eq["teamId"]).to_numpy(), eq=eq, iL=iL, iR=iR,
@@ -137,7 +137,21 @@ def preparer() -> Historiques:
 # --------------------------------------------------------------------------------------------
 # Représentations (interface de experiences.walkforward)
 # --------------------------------------------------------------------------------------------
-class Fixe:
+class _Base:
+    """Absences par côté : statistiques absentes (``_absent``), puis contexte."""
+
+    h: Historiques
+
+    def _absent(self, choix) -> np.ndarray:
+        """Équipes-matchs × statistiques (mêmes colonnes que ``matrice``, sans le contexte)."""
+        raise NotImplementedError
+
+    def absences(self, choix) -> np.ndarray:
+        a = np.hstack([self._absent(choix), self.h.contexte_absent])
+        return np.hstack([a[self.h.iL], a[self.h.iR]])
+
+
+class Fixe(_Base):
     """Un ou plusieurs noyaux communs juxtaposés (la référence en utilise deux)."""
 
     def __init__(self, h: Historiques, nom: str, codes: list[str]):
@@ -146,19 +160,31 @@ class Fixe:
     def matrice(self, ajust):
         return np.hstack([*(self.h.ecart(c) for c in self.codes), self.h.contexte]), None
 
+    def _absent(self, choix):
+        return np.hstack([np.isnan(self.h.V[c]) for c in self.codes])
 
-class ParFamille:
+
+class ParFamille(_Base):
     """Fenêtre mobile propre aux volumes de tirs et au % d'arrêts ; 10 matchs ailleurs."""
 
     def __init__(self, h: Historiques, tirs: int, arrets: int):
         self.h, self.nom, self.tirs, self.arrets = h, nom_famille(tirs, arrets), tirs, arrets
 
+    def _colonnes(self):
+        for cols, k in ((TIRS, self.tirs), (ARRETS, self.arrets)):
+            yield [self.h.stats.index(c) for c in cols], f"M{k}"
+
     def matrice(self, ajust):
         X = self.h.ecart(f"M{FENETRE}")
-        for cols, k in ((TIRS, self.tirs), (ARRETS, self.arrets)):
-            j = [self.h.stats.index(c) for c in cols]
-            X[:, j] = self.h.ecart(f"M{k}", j)
+        for j, code in self._colonnes():
+            X[:, j] = self.h.ecart(code, j)
         return np.hstack([X, self.h.contexte]), None
+
+    def _absent(self, choix):
+        a = np.isnan(self.h.V[f"M{FENETRE}"])
+        for j, code in self._colonnes():
+            a[:, j] = np.isnan(self.h.V[code][:, j])
+        return a
 
 
 def scores_noyaux(h: Historiques, ajust: np.ndarray, critere: str) -> pd.DataFrame:
@@ -182,7 +208,7 @@ def scores_noyaux(h: Historiques, ajust: np.ndarray, critere: str) -> pd.DataFra
     return r.abs() if critere == "victoire" else r
 
 
-class ParStatistique:
+class ParStatistique(_Base):
     """Noyau propre à chaque statistique, choisi sur les données d'ajustement."""
 
     def __init__(self, h: Historiques, nom: str, critere: str):
@@ -197,71 +223,42 @@ class ParStatistique:
             X[:, j] = self.h.ecart(code, j)
         return np.hstack([X, self.h.contexte]), choix
 
+    def _absent(self, choix):
+        a = np.empty((len(self.h.eq), len(self.h.stats)), bool)
+        for code in choix.unique():
+            j = np.flatnonzero((choix == code).to_numpy())
+            a[:, j] = np.isnan(self.h.V[code][:, j])
+        return a
 
-class BayesEmpirique:
-    """Cumul rétréci vers la moyenne de la ligue, k par statistique (aucun manquant)."""
+
+class BayesEmpirique(_Base):
+    """Cumul rétréci vers la moyenne de la ligue, k par statistique (aucun manquant).
+
+    Une valeur est absente si aucune observation n'existait avant le rétrécissement.
+    """
 
     def __init__(self, h: Historiques, nom: str):
         self.h, self.nom = h, nom
 
     def matrice(self, ajust):
         h = self.h
-        i = np.concatenate([h.iL[ajust], h.iR[ajust]])
-        mu, k = constante_retrecissement(h.brut[i], h.groupes[i])
+        mu, k = self._mu_k(ajust)
         somme = np.nan_to_num(h.V["C"]) * h.n_obs
         v = (somme + k * mu) / np.maximum(h.n_obs + k, 1e-12)
-        return (np.hstack([v[h.iL] - v[h.iR], h.contexte]), pd.Series(k, index=h.stats))
+        return np.hstack([v[h.iL] - v[h.iR], h.contexte]), pd.Series(k, index=h.stats)
 
+    def _absent(self, choix):
+        return self.h.n_obs == 0
 
     def _mu_k(self, ajust):
         i = np.concatenate([self.h.iL[ajust], self.h.iR[ajust]])
         return constante_retrecissement(self.h.brut[i], self.h.groupes[i])
 
 
-class BayesNoyau(BayesEmpirique):
-    """Fusion : moyenne pondérée par un noyau, rétrécie vers la ligue (un résumé)."""
-
-    def __init__(self, h: Historiques, nom: str, noyau: Noyau):
-        super().__init__(h, nom)
-        self.somme, self.poids, _ = sommes_ponderees(h.eq, h.stats, noyau)
-
-    def matrice(self, ajust):
-        h = self.h
-        mu, k = self._mu_k(ajust)
-        v = retrecir(self.somme, self.poids, mu, k)
-        return np.hstack([v[h.iL] - v[h.iR], h.contexte]), pd.Series(k, index=h.stats)
-
-
-class BayesForme(BayesNoyau):
-    """Bayes empirique, plus l'écart de forme : (noyau récent rétréci) − (saison rétrécie)."""
-
-    def matrice(self, ajust):
-        saison, k = BayesEmpirique.matrice(self, ajust)
-        recent, _ = super().matrice(ajust)
-        p = len(self.h.stats)
-        return np.hstack([saison[:, :p], recent[:, :p] - saison[:, :p], self.h.contexte]), k
-
-
-class BayesJuxtapose(BayesEmpirique):
-    """Bayes empirique et un noyau commun non rétréci, côte à côte."""
-
-    def __init__(self, h: Historiques, nom: str, code: str):
-        super().__init__(h, nom)
-        self.code = code
-
-    def matrice(self, ajust):
-        X, k = super().matrice(ajust)
-        p = len(self.h.stats)
-        return np.hstack([X[:, :p], self.h.ecart(self.code), self.h.contexte]), k
-
-
 REF = "Référence"
 S_VIC, S_STAT, BE = "Par statistique (victoire)", "Par statistique (persistance)", "Bayes empirique"
-BE_M40, BE_E40 = "Bayes × mobile 40", "Bayes × exponentielle 40"
-BE_FORME, BE_ET_M40 = "Bayes + écart de forme (10)", "Bayes + mobile 40"
-COMBOS = [BE_M40, BE_E40, BE_FORME, BE_ET_M40]
 COMMUNES = [n.libelle for n in NOYAUX]
-AJOUTS = [S_VIC, S_STAT, BE]
+PAR_STAT = [S_VIC, S_STAT]
 
 
 def nom_famille(tirs: int, arrets: int) -> str:
@@ -272,42 +269,28 @@ def nom_famille(tirs: int, arrets: int) -> str:
 
 
 FAMILLES = [nom_famille(t, a) for t in HORIZONS for a in HORIZONS if (t, a) != (FENETRE, FENETRE)]
+VARIANTES = [*COMMUNES, *FAMILLES, *PAR_STAT, BE]
 
 
 def representations(h: Historiques) -> list:
-    """Plan d'expérience : référence, 13 communes, 15 par famille, 3 ajouts."""
+    """Plan d'expérience : la référence, puis les 31 variantes."""
     reps = [Fixe(h, REF, ["C", f"M{FENETRE}"])]
     reps += [Fixe(h, n.libelle, [n.code]) for n in NOYAUX]
     reps += [ParFamille(h, t, a) for t in HORIZONS for a in HORIZONS
              if (t, a) != (FENETRE, FENETRE)]  # fmt: skip
-    reps += [ParStatistique(h, S_VIC, "victoire"), ParStatistique(h, S_STAT, "statistique"),
-             BayesEmpirique(h, BE)]  # fmt: skip
-    assert [r.nom for r in reps] == [REF, *COMMUNES, *FAMILLES, *AJOUTS]
-    return reps
-
-
-def combinaisons(h: Historiques) -> list:
-    """Expérience complémentaire : 2 fusions (531 variables) et 2 juxtapositions (1 060)."""
-    reps = [BayesNoyau(h, BE_M40, mobile(40)), BayesNoyau(h, BE_E40, exponentiel(40)),
-            BayesForme(h, BE_FORME, mobile(10)), BayesJuxtapose(h, BE_ET_M40, "M40")]
-    assert [r.nom for r in reps] == COMBOS
+    reps += [ParStatistique(h, S_VIC, "victoire"), ParStatistique(h, S_STAT, "statistique")]
+    reps.append(BayesEmpirique(h, BE))
+    assert [r.nom for r in reps] == [REF, *VARIANTES]
     return reps
 
 
 # --------------------------------------------------------------------------------------------
-# Plan d'analyse (contrastes fixés avant de regarder les résultats)
+# Plan d'analyse
 # --------------------------------------------------------------------------------------------
-def contrastes_decision(ajouts: bool = True) -> list[tuple[str, str, str]]:
+def contrastes_decision() -> list[tuple[str, str, str]]:
     """``(étiquette, variante, comparateur)`` : chaque variante contre la référence du modèle."""
-    noms = [*COMMUNES, *FAMILLES, *(AJOUTS if ajouts else [])]
     return [(f"{m} | {v} − réf.", f"{m} | {v}", f"{m} | {REF}")
-            for m in ("LR", "XGB") for v in noms]  # fmt: skip
-
-
-def contrastes_familles() -> list[tuple[str, str, str]]:
-    """Toutes les paires (fenêtres par famille, représentation commune), par modèle."""
-    return [(f"{m} | {f} − {c}", f"{m} | {f}", f"{m} | {c}")
-            for m in ("LR", "XGB") for f in FAMILLES for c in COMMUNES]  # fmt: skip
+            for m in ("LR", "XGB") for v in VARIANTES]  # fmt: skip
 
 
 def ecarts_horizon(L: pd.DataFrame) -> pd.DataFrame:

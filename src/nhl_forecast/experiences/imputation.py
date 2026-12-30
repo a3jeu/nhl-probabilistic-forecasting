@@ -214,6 +214,13 @@ class Config:
         return f"{self.modele}_{'acp' if self.acp else 'brut'}_{self.variante.replace('+', '_')}"
 
 
+def indicateurs_distincts(ind: np.ndarray) -> np.ndarray:
+    """Colonnes d'indicateurs (booléens) à garder : ni constantes, ni en double."""
+    cols = np.flatnonzero(ind.any(axis=0) & ~ind.all(axis=0))
+    _, premiers = np.unique(np.packbits(ind[:, cols], axis=0).T, axis=0, return_index=True)
+    return cols[np.sort(premiers)]
+
+
 class Pretraitement:
     """Imputation (+ ACP de Kaiser) + indicateurs, ajusté sur ``ajust`` seulement."""
 
@@ -235,12 +242,7 @@ class Pretraitement:
                 med = np.nanmedian(D[ajust], axis=0)
             self.mediane_ = np.nan_to_num(med)
         if cfg.indicateurs:
-            ind = self._indicateurs(ajust)
-            variable = ind.any(axis=0) & ~ind.all(axis=0)
-            cols = np.flatnonzero(variable)
-            _, premiers = np.unique(np.packbits(ind[:, cols], axis=0).T, axis=0,
-                                    return_index=True)  # fmt: skip
-            self.cols_ind_ = cols[np.sort(premiers)]
+            self.cols_ind_ = indicateurs_distincts(self._indicateurs(ajust))
         X = self._impute(ajust)
         if cfg.acp:
             self.echelle_ = StandardScaler().fit(X)
@@ -460,6 +462,15 @@ class Bootstrap:
         """Distribution bootstrap du plus grand |t| de la famille de contrastes ``diff``."""
         est, boot = self.distribution(diff)
         return ((boot - est).abs() / boot.std(ddof=1)).max(axis=1)
+
+    def confiance_meilleure(self, diff: pd.DataFrame) -> pd.Series:
+        """Confiance (%) que chaque variante soit meilleure que son comparateur.
+
+        ``diff`` : perte de la variante − perte du comparateur, par match. Part des tirages
+        bootstrap où l'écart moyen est négatif (test unilatéral) : 50 % = aucune indication,
+        près de 0 % = variante moins bonne. Aucune correction pour comparaisons multiples.
+        """
+        return 100 * (self.distribution(diff)[1] < 0).mean()
 
 
 def confiance(t: pd.Series, t_max: pd.Series) -> pd.Series:

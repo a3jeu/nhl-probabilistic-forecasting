@@ -1,21 +1,21 @@
-Contraste;Écart moyen;Erreur type;IC simultané bas;IC simultané haut;Confiance simultanée (%);IC individuel bas;IC individuel haut;q (max-t);Contrastes dans la famille;Plis où écart < 0 (/8)
-LR | arrêts longs − courts (tirs 5);5e-05;6e-05;-0.00012;0.00022;0.71;-7e-05;0.00017;2.80938;20;5
-LR | arrêts longs − courts (tirs 10);-9e-05;5e-05;-0.00022;4e-05;58.66;-0.00018;0.0;2.80938;20;6
-LR | arrêts longs − courts (tirs 20);-0.0001;5e-05;-0.00024;4e-05;70.55;-0.0002;-0.0;2.80938;20;7
-LR | arrêts longs − courts (tirs 40);-0.0001;5e-05;-0.00024;5e-05;60.63;-0.0002;0.0;2.80938;20;7
-LR | arrêts longs − courts (moyenne);-6e-05;5e-05;-0.0002;7e-05;14.71;-0.00015;3e-05;2.80938;20;7
-LR | tirs longs − courts (arrêts 5);-0.00123;0.00043;-0.00245;-2e-05;95.75;-0.00208;-0.00038;2.80938;20;5
-LR | tirs longs − courts (arrêts 10);-0.00123;0.00043;-0.00244;-2e-05;95.7;-0.00207;-0.00037;2.80938;20;5
-LR | tirs longs − courts (arrêts 20);-0.00126;0.00043;-0.00247;-6e-05;96.67;-0.00211;-0.00041;2.80938;20;5
-LR | tirs longs − courts (arrêts 40);-0.00136;0.00042;-0.00254;-0.00017;98.63;-0.00218;-0.00052;2.80938;20;6
-LR | tirs longs − courts (moyenne);-0.00127;0.00043;-0.00247;-7e-05;96.98;-0.00211;-0.00042;2.80938;20;5
-XGB | arrêts longs − courts (tirs 5);-7e-05;0.00013;-0.00044;0.00031;0.04;-0.00032;0.0002;2.80938;20;3
-XGB | arrêts longs − courts (tirs 10);-5e-05;0.00021;-0.00065;0.00055;0.0;-0.00046;0.00038;2.80938;20;3
-XGB | arrêts longs − courts (tirs 20);-9e-05;0.00018;-0.00059;0.00041;0.02;-0.00042;0.00027;2.80938;20;4
-XGB | arrêts longs − courts (tirs 40);-0.0001;0.00013;-0.00046;0.00027;0.5;-0.00034;0.00017;2.80938;20;5
-XGB | arrêts longs − courts (moyenne);-7e-05;0.0001;-0.00037;0.00022;0.38;-0.00028;0.00014;2.80938;20;5
-XGB | tirs longs − courts (arrêts 5);-0.00128;0.0004;-0.0024;-0.00016;98.68;-0.00205;-0.00048;2.80938;20;8
-XGB | tirs longs − courts (arrêts 10);-0.00144;0.00036;-0.00244;-0.00044;99.91;-0.00213;-0.00073;2.80938;20;8
-XGB | tirs longs − courts (arrêts 20);-0.00155;0.00039;-0.00266;-0.00044;99.89;-0.00231;-0.00076;2.80938;20;8
-XGB | tirs longs − courts (arrêts 40);-0.00124;0.00041;-0.0024;-9e-05;97.47;-0.00204;-0.00043;2.80938;20;8
-XGB | tirs longs − courts (moyenne);-0.00138;0.00037;-0.00242;-0.00034;99.79;-0.0021;-0.00064;2.80938;20;8
+Contraste;Écart moyen;IC 95 % bas;IC 95 % haut;Confiance variante meilleure (%);Plis où écart < 0 (/8)
+LR | arrêts longs − courts (tirs 5);5e-05;-8e-05;0.00017;23.61;5
+LR | arrêts longs − courts (tirs 10);-9e-05;-0.00018;0.0;96.99;6
+LR | arrêts longs − courts (tirs 20);-0.0001;-0.0002;-0.0;97.63;7
+LR | arrêts longs − courts (tirs 40);-0.0001;-0.0002;1e-05;96.39;7
+LR | arrêts longs − courts (moyenne);-6e-05;-0.00016;4e-05;89.13;7
+LR | tirs longs − courts (arrêts 5);-0.00123;-0.00214;-0.00033;99.66;5
+LR | tirs longs − courts (arrêts 10);-0.00123;-0.00214;-0.00033;99.67;5
+LR | tirs longs − courts (arrêts 20);-0.00126;-0.00218;-0.00036;99.72;5
+LR | tirs longs − courts (arrêts 40);-0.00136;-0.00226;-0.00046;99.88;6
+LR | tirs longs − courts (moyenne);-0.00127;-0.00218;-0.00037;99.75;5
+XGB | arrêts longs − courts (tirs 5);-0.00017;-0.00049;0.00015;84.86;4
+XGB | arrêts longs − courts (tirs 10);-0.00021;-0.00049;8e-05;92.33;5
+XGB | arrêts longs − courts (tirs 20);-0.00013;-0.0005;0.00023;75.65;5
+XGB | arrêts longs − courts (tirs 40);-8e-05;-0.00041;0.00025;68.31;4
+XGB | arrêts longs − courts (moyenne);-0.00015;-0.0003;1e-05;96.86;6
+XGB | tirs longs − courts (arrêts 5);-0.00165;-0.00247;-0.0008;100.0;7
+XGB | tirs longs − courts (arrêts 10);-0.00147;-0.00228;-0.00065;99.98;7
+XGB | tirs longs − courts (arrêts 20);-0.00132;-0.0021;-0.00052;99.97;7
+XGB | tirs longs − courts (arrêts 40);-0.00163;-0.00244;-0.00082;99.99;7
+XGB | tirs longs − courts (moyenne);-0.00152;-0.00227;-0.00075;99.99;7

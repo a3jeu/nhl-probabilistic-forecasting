@@ -1,0 +1,5 @@
+Contraste;Écart moyen;IC 95 % bas;IC 95 % haut;Confiance variante meilleure (%);Plis améliorés (/8)
+LR | Référence − Cumulative;0.00368;0.00143;0.00594;0.06;1
+LR | Référence − Mobile, 10 matchs;0.00145;-0.0008;0.0037;10.25;2
+XGB | Référence − Cumulative;0.00051;-0.00068;0.00167;18.86;3
+XGB | Référence − Mobile, 10 matchs;-0.00565;-0.00736;-0.00393;100.0;8

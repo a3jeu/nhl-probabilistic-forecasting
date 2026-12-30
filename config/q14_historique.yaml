@@ -13,7 +13,7 @@ plis:
   saisons_exclues: [2024, 2025]   # évaluation finale : jamais utilisées ici
   validation_interne: 0.20         # 20 % les plus récents de l'entraînement (XGBoost)
 
-reference: "cumul de saison + mobile 10 (1 060 variables), décision de Q12 : médiane globale"
+reference: "cumul de saison + mobile 10 (1 060 variables)"
 horizons: [5, 10, 20, 40]
 communes:
   C: "w = 1"
@@ -21,28 +21,38 @@ communes:
   E: "w = 2^(-a/h)"
   L: "w = 1 / (1 + exp((a - k) / (k/4)))"
 par_famille: "mobile tirs (45 colonnes) x mobile % d'arrêts 5c5 (1 colonne), 10 matchs ailleurs"
-ajouts:                            # absents de la fiche, fixés avant les résultats
-  S_vic: "par statistique : noyau de plus forte |corrélation| écart-victoire (ajustement)"
-  S_stat: "par statistique : noyau de plus forte corrélation avec la valeur du match suivant"
-  BE: "cumul rétréci vers la ligue, k = variance intra / inter équipes-saisons (ajustement)"
+par_statistique:
+  victoire: "noyau de plus forte |corrélation| écart-victoire (ajustement)"
+  persistance: "noyau de plus forte corrélation avec la valeur du match suivant (ajustement)"
+bayes:                             # k = variance intra / inter équipes-saisons, plafond 1 000
+  BE: "(somme(x) + k mu) / (n + k)"
+combinaisons:                      # deuxième étape, seulement si un signe apparaît
+  signes:
+    - "la référence (cumul + mobile 10) fait mieux que ses deux composantes seules"
+    - "une autre représentation dépasse la meilleure après un certain nombre de matchs joués"
+    - "la moyenne des probabilités de deux représentations fait mieux que la meilleure des deux"
+  decision: "aucun signe établi : aucune combinaison ajoutée au plan"
 
-modeles:
+modeles:                           # configurations retenues à l'issue de Q12
   LR: "médiane, standardisation, ACP de Kaiser, LogisticRegression(max_iter=5000)"
-  XGB: "médiane, sans ACP ; hyperparamètres de config/q12_imputation.yaml"
+  XGB: "NaN conservés + indicateurs d'absence par côté, sans ACP ; hyperparamètres de config/q12_imputation.yaml"
+indicateurs: "recalculés par variante, avant le rétrécissement ; ni constants ni en double (ajustement)"
+verification_reference: {LR: 0.67802, XGB: 0.67078}
 graine: 42
 graines_controle: [1, 2, 3, 4]     # XGBoost : référence et meilleure variante
 
 decision:
-  plis_ameliores_min: 6
-  bootstrap: {tirages: 10000, bloc_jours: 14, strate: saison}
-  intervalles: "simultanés à 95 % (max-|t|) par famille de contrastes"
-  familles:
-    decision: "31 variantes x 2 modèles contre la référence du même modèle"
-    familles_vs_communes: "15 x 13 paires x 2 modèles"
+  comparateur: "référence du même modèle, mêmes matchs"
+  plis_ameliores_min: 6            # sur 8
+  intervalle: "95 % (percentiles), entièrement inférieur à zéro"
+  bootstrap:
+    tirages: 10000
+    unite: match                   # apparié, rééchantillonné à l'intérieur de chaque pli
+    strate: pli
+  choix: "variante admissible de plus faible log loss moyenne, sinon la référence"
+  par_modele: true
+  contrastes_sans_valeur_decisionnelle:
+    h1: "meilleure fenêtre par famille vs meilleure commune et vs cumul"
     horizon: "moyenne(20, 40) - moyenne(5, 10), l'autre fenêtre étant fixe"
-
-combos:                            # section 2.2, plan fixé après la première expérience
-  fusions: "(somme(w x) + k mu) / (somme(w) + k), w = mobile 40 ou exponentielle 40"
-  juxtapositions: "BE + (mobile 10 rétrécie - BE) ; BE + mobile 40"
-  comparateur: "Bayes empirique du même modèle, 8 contrastes"
-  graines_xgb: [42, 1, 2, 3, 4]    # perte moyenne des 5 graines
+    combinaisons: "signes ci-dessus"
+    directs: "meilleure variante vs principales autres"
