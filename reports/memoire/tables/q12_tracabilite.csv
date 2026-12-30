@@ -1,6 +1,6 @@
 Élément;Valeur
-Date;2026-12-22
-Commit Git;292c7a7 (+ modif. non commitées)
+Date;2026-12-30
+Commit Git;618f8cd (+ modif. non commitées)
 Notebook;notebooks/04_memoire/B_representation/q12_imputation.ipynb
 Configuration;config/q12_imputation.yaml
 Fonctions;src/nhl_forecast/experiences/imputation.py

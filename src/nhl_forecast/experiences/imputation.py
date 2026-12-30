@@ -500,27 +500,30 @@ def nom(modele: str, bloc: str, variante: str) -> str:
 def familles(noms_dispo: set[str]) -> dict[str, list[tuple[str, str, str]]]:
     """Contrastes ``(étiquette, variante, comparateur)`` ; différence = variante − comparateur.
 
-    - ``decision`` : chaque variante contre M (même modèle, même bloc), puis chaque variante
-      sans ACP contre la référence MAP6009 (M avec ACP) ;
+    - ``decision`` : chaque variante contre la référence du même modèle (MAP6009 : M avec
+      ACP), selon le critère de la fiche ;
+    - ``imputation`` : chaque stratégie contre M du même bloc, pour isoler l'effet de
+      l'imputation à représentation identique (sans valeur décisionnelle) ;
     - ``hypotheses`` : les contrastes de l'hypothèse de la fiche ;
     - ``exploratoire`` : indicateurs par cause (Ic) contre M et contre M+I.
     La différence de différences est construite à part (voir :func:`ecarts_interaction`).
     """
-    fam = {"decision": [], "hypotheses": [], "exploratoire": []}
+    fam = {"decision": [], "imputation": [], "hypotheses": [], "exploratoire": []}
     for mod in ("LR", "XGB"):
         for bloc in BLOCS:
             ref = nom(mod, bloc, "M")
             autres = list(COMMUNES) + (["N", "N+I"] if (mod, bloc) == ("XGB", "Sans ACP") else [])
-            fam["decision"] += [(f"{nom(mod, bloc, v)} − M", nom(mod, bloc, v), ref)
-                                for v in autres]  # fmt: skip
+            fam["imputation"] += [(f"{nom(mod, bloc, v)} − M", nom(mod, bloc, v), ref)
+                                  for v in autres]  # fmt: skip
             for v in ("M+Ic",):
                 fam["exploratoire"] += [(f"{nom(mod, bloc, v)} − M", nom(mod, bloc, v), ref),
                                         (f"{nom(mod, bloc, v)} − M+I", nom(mod, bloc, v),
                                          nom(mod, bloc, "M+I"))]  # fmt: skip
         ref_acp = nom(mod, "ACP", "M")
-        autres = ["M", *COMMUNES] + (["N", "N+I"] if mod == "XGB" else [])
-        fam["decision"] += [(f"{nom(mod, 'Sans ACP', v)} − réf. ACP", nom(mod, "Sans ACP", v),
-                             ref_acp) for v in autres]  # fmt: skip
+        candidats = [nom(mod, "ACP", v) for v in COMMUNES]
+        candidats += [nom(mod, "Sans ACP", v)
+                      for v in ("M", *COMMUNES, *(("N", "N+I") if mod == "XGB" else ()))]
+        fam["decision"] += [(f"{n} − réf.", n, ref_acp) for n in candidats]
     fam["hypotheses"] = [
         ("H1 LR | ACP : M+I − M", nom("LR", "ACP", "M+I"), nom("LR", "ACP", "M")),
         ("H1 LR | Sans ACP : M+I − M", nom("LR", "Sans ACP", "M+I"), nom("LR", "Sans ACP", "M")),
