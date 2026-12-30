@@ -1,11 +1,11 @@
-Contraste;Écart moyen;Erreur type;IC simultané bas;IC simultané haut;IC individuel bas;IC individuel haut;q (max-t);Contrastes dans la famille;Plis où ΔΔ < 0 (/8);Effet différent selon le modèle
-ACP | M+I : (LR − M) − (XGB − M);0.00061;0.00075;-0.00141;0.00263;-0.00074;0.00224;2.69917;10;4;False
-ACP | E : (LR − M) − (XGB − M);0.00107;0.00102;-0.00168;0.00382;-0.00089;0.00308;2.69917;10;3;False
-ACP | E+I : (LR − M) − (XGB − M);0.00203;0.00132;-0.00154;0.00561;-0.00056;0.00468;2.69917;10;2;False
-ACP | P : (LR − M) − (XGB − M);0.00086;0.00072;-0.00107;0.00279;-0.00049;0.00232;2.69917;10;3;False
-ACP | P+I : (LR − M) − (XGB − M);0.00170;0.00120;-0.00153;0.00494;-0.00044;0.00424;2.69917;10;2;False
-Sans ACP | M+I : (LR − M) − (XGB − M);0.00210;0.00098;-0.00055;0.00475;0.00026;0.00414;2.69917;10;1;False
-Sans ACP | E : (LR − M) − (XGB − M);-0.00259;0.00165;-0.00704;0.00186;-0.00594;0.00047;2.69917;10;7;False
-Sans ACP | E+I : (LR − M) − (XGB − M);-0.00046;0.00155;-0.00466;0.00373;-0.00356;0.00259;2.69917;10;5;False
-Sans ACP | P : (LR − M) − (XGB − M);0.00016;0.00154;-0.00399;0.00430;-0.00235;0.00356;2.69917;10;4;False
-Sans ACP | P+I : (LR − M) − (XGB − M);0.00175;0.00253;-0.00508;0.00859;-0.00236;0.00743;2.69917;10;4;False
+Contraste;Écart moyen;IC 95 % bas;IC 95 % haut;Plis où ΔΔ < 0 (/8);Effet différent selon le modèle
+ACP | M+I : (LR − M) − (XGB − M);0.00061;-0.00060;0.00182;4;False
+ACP | E : (LR − M) − (XGB − M);0.00107;-0.00095;0.00310;3;False
+ACP | E+I : (LR − M) − (XGB − M);0.00203;-0.00016;0.00427;2;False
+ACP | P : (LR − M) − (XGB − M);0.00086;-0.00060;0.00232;3;False
+ACP | P+I : (LR − M) − (XGB − M);0.00170;-0.00009;0.00348;2;False
+Sans ACP | M+I : (LR − M) − (XGB − M);0.00210;0.00075;0.00347;1;True
+Sans ACP | E : (LR − M) − (XGB − M);-0.00259;-0.00572;0.00049;7;False
+Sans ACP | E+I : (LR − M) − (XGB − M);-0.00046;-0.00377;0.00282;5;False
+Sans ACP | P : (LR − M) − (XGB − M);0.00016;-0.00260;0.00306;4;False
+Sans ACP | P+I : (LR − M) − (XGB − M);0.00175;-0.00141;0.00502;4;False

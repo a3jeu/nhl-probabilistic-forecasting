@@ -9,7 +9,9 @@ Ils partent du tableau des métriques par pli de
 - :func:`comparaison_par_pli` : une variante contre la référence, pli par pli, avec la
   moyenne des plis ;
 - :func:`meilleure_variante` : la configuration de plus faible log loss moyenne ;
-- :func:`tableau_ressources` : nombre de variables et temps de calcul par configuration.
+- :func:`tableau_ressources` : nombre de variables et temps de calcul par configuration ;
+- :func:`evaluer_contrastes` et :func:`retenir_variante` : critère de décision des fiches
+  (≥ 6 plis améliorés sur 8 et IC à 95 % négatif, bootstrap apparié par match dans chaque pli).
 
     from nhl_forecast.evaluation.comparaison import tableau_resultats, comparaison_par_pli
 """
@@ -20,6 +22,16 @@ import numpy as np
 import pandas as pd
 
 METRIQUES = {"Log loss": "Log Loss", "Brier": "Brier", "Accuracy": "Accuracy"}
+COL_CONFIANCE = "Confiance variante meilleure (%)"
+
+
+def texte_confiance(v: float) -> str:
+    """Pourcentage tronqué à 0,1 ; jamais 0 ni 100, qu'un bootstrap ne peut pas établir."""
+    if pd.isna(v):
+        return "—"
+    if v >= 100:
+        return ">99.9"
+    return "<0.1" if v < 0.1 else f"{np.floor(round(v * 10, 6)) / 10:.1f}"
 
 
 def _pivot(par_pli: pd.DataFrame, metrique: str) -> pd.DataFrame:
@@ -34,14 +46,17 @@ def meilleure_variante(par_pli: pd.DataFrame, candidats: list[str]) -> str:
 def tableau_resultats(par_pli: pd.DataFrame, reference: str, variantes: list[str],
                       etiquettes: dict[str, str] | None = None,
                       temps: pd.Series | None = None,
-                      nom_temps: str = "Temps d'entraînement (s)") -> pd.DataFrame:  # fmt: skip
+                      nom_temps: str = "Temps d'entraînement (s)",
+                      confiance: pd.Series | None = None) -> pd.DataFrame:  # fmt: skip
     """Tableau « Résultats » d'une fiche : moyennes des plis et comparaison à la référence.
 
     Colonnes : Variante, Log Loss (dév.), Brier (dév.), Accuracy (dév.), Écart Log Loss vs
     référence (moyenne des écarts par pli ; négatif = meilleur) et Plis améliorés (log loss
     plus faible que la référence). La ligne de la référence n'a ni écart ni plis améliorés.
     ``temps`` (optionnel, indexé par configuration) ajoute une dernière colonne ``nom_temps``,
-    p. ex. le temps de calcul total de :func:`tableau_ressources`.
+    p. ex. le temps de calcul total de :func:`tableau_ressources`. ``confiance`` (optionnel,
+    en %, indexé par configuration) ajoute ``COL_CONFIANCE`` après les plis améliorés, p. ex.
+    la colonne du même nom de :func:`evaluer_contrastes`.
     """
     etiquettes = etiquettes or {}
     ll = _pivot(par_pli, "Log loss")
@@ -56,6 +71,8 @@ def tableau_resultats(par_pli: pd.DataFrame, reference: str, variantes: list[str
             "Écart Log Loss vs référence": np.nan if ref else (ll[n] - ll[reference]).mean(),
             f"Plis améliorés (/{n_plis})": pd.NA if ref else int((ll[n] < ll[reference]).sum()),
         })  # fmt: skip
+        if confiance is not None:
+            lignes[-1][COL_CONFIANCE] = np.nan if ref else float(confiance[n])
         if temps is not None:
             lignes[-1][nom_temps] = float(temps.get(n, np.nan))
     return pd.DataFrame(lignes)
@@ -120,3 +137,68 @@ def tableau_ressources(preds: pd.DataFrame, ordre: list[str] | None = None,
         out = out.set_index("Configuration").loc[[o for o in ordre if o in presentes]]
         out = out.reset_index()
     return out
+
+
+# --------------------------------------------------------------------------------------------
+# Critère de décision des fiches : plis améliorés + IC du bootstrap apparié par match
+# --------------------------------------------------------------------------------------------
+def bootstrap_matchs(diff: pd.DataFrame, plis: pd.Series, n_boot: int = 10_000,
+                     graine: int = 42) -> tuple[pd.Series, pd.DataFrame]:  # fmt: skip
+    """Bootstrap apparié de l'écart moyen, matchs rééchantillonnés à l'intérieur de chaque pli.
+
+    ``diff`` : perte de la variante − perte du comparateur, une ligne par match, une colonne
+    par contraste ; ``plis`` : pli de chaque match (même index). La statistique est la moyenne
+    des moyennes par pli (même pondération que la log loss moyenne rapportée partout).
+    Retourne l'estimation et la distribution (``n_boot`` × contrastes). Les tirages sont
+    communs à tous les contrastes, et identiques d'un appel à l'autre pour une même graine.
+    """
+    if diff.isna().any().any():
+        raise ValueError("Écarts manquants : les modèles ne sont pas comparés aux mêmes matchs.")
+    rng = np.random.default_rng(graine)
+    groupes = [g.to_numpy() for _, g in diff.groupby(plis.loc[diff.index])]
+    boot = np.zeros((n_boot, diff.shape[1]))
+    for x in groupes:
+        n = len(x)
+        # Nombre de fois où chaque match est tiré, équivalent à n tirages avec remise
+        comptes = rng.multinomial(n, np.full(n, 1 / n), size=n_boot).astype(float)
+        boot += comptes @ x / n
+    est = np.mean([x.mean(axis=0) for x in groupes], axis=0)
+    return (pd.Series(est, index=diff.columns),
+            pd.DataFrame(boot / len(groupes), columns=diff.columns))  # fmt: skip
+
+
+def evaluer_contrastes(pertes: pd.DataFrame, plis: pd.Series,
+                      contrastes: list[tuple[str, str, str]], plis_min: int = 6,
+                      niveau: float = 0.95, n_boot: int = 10_000,
+                      graine: int = 42) -> pd.DataFrame:  # fmt: skip
+    """Applique le critère de décision des fiches à des contrastes variante − comparateur.
+
+    ``pertes`` : log loss par match (lignes) et par configuration (colonnes) ; ``contrastes`` :
+    triplets ``(étiquette, variante, comparateur)``. ``Critère atteint`` : log loss plus faible
+    sur au moins ``plis_min`` plis **et** intervalle percentile à ``niveau`` entièrement
+    négatif. ``COL_CONFIANCE`` : part des tirages où l'écart moyen est négatif.
+    """
+    diff = pd.DataFrame({e: pertes[v] - pertes[r] for e, v, r in contrastes})
+    est, boot = bootstrap_matchs(diff, plis, n_boot, graine)
+    par_pli = diff.groupby(plis.loc[diff.index]).mean()
+    a, ic = (1 - niveau) / 2, f"IC {100 * niveau:g} %"
+    col_plis = f"Plis améliorés (/{len(par_pli)})"
+    out = pd.DataFrame({
+        "Variante": [v for _, v, _ in contrastes], "Comparateur": [r for _, _, r in contrastes],
+        "Écart moyen": est.to_numpy(),
+        f"{ic} bas": boot.quantile(a).to_numpy(), f"{ic} haut": boot.quantile(1 - a).to_numpy(),
+        COL_CONFIANCE: 100 * (boot < 0).mean().to_numpy(),
+        col_plis: (par_pli < 0).sum().to_numpy(),
+    }, index=diff.columns)  # fmt: skip
+    out["Critère atteint"] = (out[col_plis] >= plis_min) & (out[f"{ic} haut"] < 0)
+    return out.rename_axis("Contraste").reset_index()
+
+
+def retenir_variante(res: pd.DataFrame, log_loss: pd.Series, reference: str) -> str:
+    """Variante admissible de plus faible log loss moyenne ; sinon ``reference``.
+
+    ``res`` : sortie de :func:`evaluer_contrastes` (les lignes comparées à ``reference`` sont
+    utilisées) ; ``log_loss`` : log loss moyenne des plis, indexée par configuration.
+    """
+    ok = res.loc[(res["Comparateur"] == reference) & res["Critère atteint"], "Variante"]
+    return str(log_loss.loc[ok].idxmin()) if len(ok) else reference

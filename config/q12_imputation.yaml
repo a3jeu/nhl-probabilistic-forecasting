@@ -35,15 +35,19 @@ modeles:
     early_stopping_rounds: 100
 graine: 42
 
-decision:
+decision:                          # critère révisé le 2026-12-30 (fiche Q12)
+  comparateur: "référence du même modèle (M avec ACP), mêmes matchs"
   plis_ameliores_min: 6            # sur 8
+  intervalle: "95 % (percentiles), entièrement inférieur à zéro"
   bootstrap:
     tirages: 10000
-    bloc_jours: 14
-    strate: saison
-    statistique: "moyenne sur les saisons de l'écart moyen de log loss par match"
-  intervalles: "simultanés à 95 % (max-|t|) par famille de contrastes"
-  familles:
-    decision: "variantes vs M dans le même bloc et le même modèle + variantes sans ACP vs référence ACP"
+    unite: match                   # apparié, rééchantillonné à l'intérieur de chaque pli
+    strate: pli
+    statistique: "moyenne sur les plis de l'écart moyen de log loss par match"
+  choix: "variante admissible de plus faible log loss moyenne, sinon la référence"
+  par_modele: true                 # décision séparée pour LR et XGB
+  contrastes_sans_valeur_decisionnelle:
+    imputation: "stratégies vs M dans le même bloc et le même modèle"
     hypotheses: "LR : M+I vs M (deux blocs) ; XGB sans ACP : N vs M+I"
     interaction: "différence de différences LR vs XGB, par stratégie commune et par bloc"
+    exploratoire: "indicateurs par cause (Ic) vs M et vs M+I"
